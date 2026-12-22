@@ -1,34 +1,63 @@
-# Voicemail Archiver (working title)
+# Voicemail Archiver
 
-A Mac app that keeps a permanent encrypted archive of the voicemails in your Mac's Phone app: recording, caller, date, length, transcript, and whether it was spam or deleted. Early version, not released.
+<img src="docs/images/icon.png" width="96" align="right" alt="Voicemail Archiver icon">
 
-- **Reads only.** Apple's files are never changed, and nothing is added next to them.
-- **Encrypted.** SQLCipher database, AES-GCM recordings, key in the Keychain, and a recovery key you keep.
-- **Nothing archived is ever deleted**, also when Apple or you remove a voicemail from the Phone app.
-- **Says when it is safe to delete.** Only if the last check was good, the recording reads back byte for byte, and a backup that has it was read back too. Any doubt means no.
-- **Writes missing transcripts** with Apple's speech model on the Mac (macOS 26 or later, for the Mac's own language). Nothing is sent or downloaded. They are marked as the Mac's own, and Apple's transcript is shown instead if one arrives.
-- **By date or by person**, with favorites.
-- **No network connections.** Works by itself from the menu bar, locks with Touch ID, makes encrypted backups, and exports to a web page with recordings that play anywhere.
+Voicemail Archiver keeps a **permanent, encrypted copy of your voicemails**, so one you delete, or one that disappears, is still there when you need it. It reads them from your Mac's Phone app: the recording, the caller, the date, the length and the transcript. Everything stays on your Mac.
 
-Needs macOS 14.4 or later to run, and voicemails that show up in the Mac's Phone app. Tried only on macOS 27.0.1, and earlier versions may keep voicemail elsewhere.
+**[Download the latest version](https://github.com/AxialForge/voicemail-archiver/releases/latest/download/VoicemailArchiver.dmg)** · [Guide](docs/Guide.md) · [Privacy](docs/Privacy.md) · [Releases](https://github.com/AxialForge/voicemail-archiver/releases)
 
-## Building
-- `./build-app.sh` builds and signs `build/Voicemail Archiver.app`. `TEST=1 ./build-app.sh` makes a copy with its own bundle ID for made-up data
-- `swift run make-voicemail <new folder>` makes made-up voicemails. Options of the app: `--home <folder> --archive <folder> --key-file <file> --fake-unlock`
-- `./build-finder.sh` builds Voicemail Finder, the small app that found out where macOS keeps voicemail. It reports folder names, file types, counts and column names, never content
-- `swift test` runs the tests, on made-up data only
-- `swift run make-demo <new folder>` makes a made-up home folder. Open the app on it with `open "build/Voicemail Finder.app" --args --home <folder>`
+![Voicemails](docs/images/voicemails.jpg)
 
-## Where the Mac keeps voicemail
-Seen on one Mac with macOS 27.0.1. Apple does not document any of it.
-- `~/Library/Group Containers/group.com.apple.FaceTime/com.apple.facetimemessagestored/<folder>/FaceTimeMessageStore-local.sqlitedb`, table `ZSTOREDMESSAGE`. The service `facetimemessagestored` fills it from iCloud.
-- Each row has caller, recipient, dates (created, changed, deleted), length, transcript, mailbox and read mark. Voicemails are AMR sound. FaceTime video messages are in the same table.
-- `ZMAILBOXTYPE`: 0 inbox, 1 junk, 2 trash. The names come from Apple's own framework. `ZDATEDELETED` can be empty for rows in the trash.
-- `ZMESSAGETYPE`: 0 seems to be video messages and 1 voicemail, judging by the counts.
-- `ZMESSAGEFILE` holds a short reference of about 64 bytes, not the sound. The files are in `.FaceTimeMessageStore-local_SUPPORT/_FBF`, without extensions. Most also have a copy in `Assets`, as `.amr`, with a `.transcript`. A reference is `03 23 23 23`, the file's size (8 bytes, little-endian), an ID (16 bytes) and the file's name (36 letters).
-- `ZTRANSCRIPTDATA` is thought to be Apple's Protocol Buffer: 1 = utterances (2 text, 4 number, 5 start, 6 length), 2 = formatted text. An unknown format is archived as it is.
-- Known fault in Voicemail Finder 0.1.1: it counts those references as recordings "inside the database".
+> **This is a beta.** It has been used on one Mac, with one person's real voicemails, so far. Keep a backup, and read [Before you delete anything](docs/Guide.md#before-you-delete-anything) before you rely on it.
 
-iPhone backups: `Library/Voicemail/voicemail.db`, and copies per account in `A-<UUID>` folders. That `flags` 8 means deleted and 128 spam is one developer's finding ([ios-backup-core, pull request 34](https://github.com/charleswest775/ios-backup-core/pull/34)). No code was taken from it.
+## What it does
+- **Archives by itself** from the menu bar: every 15 minutes, after sleep and at login. Later checks only add. Nothing in the archive is removed by one.
+- **Plays voicemails with their words.** Sentences light up as they are spoken, and a click on one jumps there.
+- **Writes missing transcripts** with Apple's speech model on your Mac, clearly marked as its own.
+- **Tells you when a voicemail is safe to delete:** archived, recording whole, and in a checked backup. It also says when you can empty the Phone app's Deleted list.
+- **Sorts** into Voicemail, Deleted and Spam as the Phone app does, with favorites, by date or by person.
+- **Exports** everything as a web page with recordings that play almost anywhere, or saves a copy of one.
+- **Backs up**, encrypted, to a drive, a network share or iCloud Drive, and restores with only your recovery key.
+- **Locks** behind Touch ID or your Mac password, while checks keep running.
 
-License: MIT
+## What it cannot do
+- Save a voicemail that was erased for good before this Mac got it and checked it.
+- Read voicemails that do not show up in your Mac's Phone app.
+- Put voicemails back into the Phone app.
+
+## Requirements
+- **A Mac whose Phone app shows your voicemails.** It has been used only on macOS 27 with Apple silicon. The app opens on macOS 14.4 or later, but older versions may not keep voicemail in a place it knows, and Intel Macs have not been tried.
+- **Full Disk Access.** macOS protects voicemail, and this is the only way to read it.
+- For missing transcripts: macOS 26 or later, with Apple's speech model for your Mac's language already on it.
+
+## Install
+1. [Download VoicemailArchiver.dmg](https://github.com/AxialForge/voicemail-archiver/releases/latest/download/VoicemailArchiver.dmg), open it, and drag **Voicemail Archiver** to **Applications**.
+2. Open it from Applications and follow the setup. The [guide](docs/Guide.md) explains each step.
+3. **Save the recovery key somewhere other than this Mac.** Nobody can recover it for you.
+
+The app is signed with a Developer ID and checked by Apple's notary service, so it opens normally. That is a check for malware, not an App Store review.
+
+## Why isn't it on the Mac App Store?
+App Store apps must run in Apple's sandbox, which keeps them away from voicemail. Reading it is the whole point of this app, so it is released here instead, free, with its source code public.
+
+## Privacy
+No account, no analytics, no ads, and no network connections of its own. The archive is encrypted on disk. [What it reads and stores](docs/Privacy.md).
+
+## Build it yourself
+```bash
+swift test          # made-up data only, never your own voicemails
+./build-app.sh      # makes build/Voicemail Archiver.app
+```
+Needs Xcode 26 or later. [How it works inside, and where macOS keeps voicemail](docs/Architecture.md).
+
+To look around with made-up voicemails instead of your own:
+```bash
+swift run make-voicemail /tmp/demo
+TEST=1 ./build-app.sh
+"build/test/Voicemail Archiver Test.app/Contents/MacOS/VoicemailArchiver" --home /tmp/demo --archive /tmp/demo-archive --key-file /tmp/demo.key
+```
+
+## License
+[MIT](LICENSE) © 2026 AxialForge. Includes [SQLCipher](Sources/CSQLCipher/LICENSE.md).
+
+Voicemail Archiver is not made by, or connected to, Apple. FaceTime, iCloud, iPhone and Touch ID are trademarks of Apple Inc.

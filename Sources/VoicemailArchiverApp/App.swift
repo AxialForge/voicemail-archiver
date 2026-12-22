@@ -16,6 +16,9 @@ struct VoicemailArchiverApp: App {
                 }
                 CommandGroup(replacing: .appSettings) { Button("Settings…") { delegate.show(.settings) }.keyboardShortcut(",") }
                 CommandGroup(replacing: .help) {
+                    // These open the browser. The app itself never goes online.
+                    Link("Voicemail Archiver Guide", destination: URL(string: "https://github.com/AxialForge/voicemail-archiver/blob/main/docs/Guide.md")!)
+                    Link("Look for a New Version", destination: URL(string: "https://github.com/AxialForge/voicemail-archiver/releases/latest")!)
                     Button("Licenses") { if let file = Bundle.main.url(forResource: "Licenses", withExtension: "txt") { NSWorkspace.shared.open(file) } }
                 }
                 CommandGroup(before: .sidebar) {

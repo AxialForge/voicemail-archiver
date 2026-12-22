@@ -93,7 +93,7 @@ final class SafetyTests: StoreTestCase {
         XCTAssertEqual(try check(), RunSummary())
     }
 
-    /// The owner's archive was made by 0.1. Opening it with this version must keep everything.
+    /// Real archives were made by 0.1. Opening one with this version must keep everything.
     func testAnArchiveFromTheFirstVersion() throws {
         try add("old words", box: 2); try check()
         let before = try all(), sound = try bytes(before[0])

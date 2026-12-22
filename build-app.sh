@@ -1,10 +1,12 @@
 #!/bin/zsh
 # Builds "build/Voicemail Archiver.app". Publishes nothing.
 # OUT=<folder in this one> builds somewhere else, for example while the app in build/ is in use.
+# UNIVERSAL=1 includes Intel Macs.
 # TEST=1 makes "build/test/Voicemail Archiver Test.app" with its own bundle ID, to try made-up data next to the real one.
 set -e -o pipefail
 cd "$(dirname "$0")"
 FLAGS=(-c release --product VoicemailArchiverApp --scratch-path .build/app)
+[[ -n "$UNIVERSAL" ]] && FLAGS+=(--arch arm64 --arch x86_64)
 swift build "${FLAGS[@]}"
 BIN=$(swift build "${FLAGS[@]}" --show-bin-path)
 NAME="Voicemail Archiver" ID=io.github.axialforge.voicemail-archiver APP="${OUT:-build}/Voicemail Archiver.app"
@@ -26,8 +28,8 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>CFBundleExecutable</key><string>VoicemailArchiver</string>
   <key>CFBundleIconFile</key><string>AppIcon</string>
   <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleShortVersionString</key><string>0.3.0</string>
-  <key>CFBundleVersion</key><string>4</string>
+  <key>CFBundleShortVersionString</key><string>0.3.1</string>
+  <key>CFBundleVersion</key><string>5</string>
   <key>LSUIElement</key><true/>
   <key>NSHumanReadableCopyright</key><string>© 2026 AxialForge</string>
   <key>LSMinimumSystemVersion</key><string>14.4</string>
@@ -38,5 +40,7 @@ PLIST
 # Always the same identity: macOS ties Full Disk Access and the Keychain item to it.
 SIGN=$(security find-identity -v -p codesigning | awk -F'"' '/Developer ID Application/{print $2; exit}')
 [[ -z "$SIGN" ]] && echo "No Developer ID found: signing ad hoc. Full Disk Access must be granted again after every build."
-codesign --force --options runtime --entitlements Config/App.entitlements --sign "${SIGN:--}" "$APP"
+# Notarizing needs a timestamp from Apple.
+STAMP=(); [[ -n "$UNIVERSAL" ]] && STAMP=(--timestamp)
+codesign --force "${STAMP[@]}" --options runtime --entitlements Config/App.entitlements --sign "${SIGN:--}" "$APP"
 echo "Built $APP"
