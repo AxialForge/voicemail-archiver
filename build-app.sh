@@ -1,12 +1,13 @@
 #!/bin/zsh
 # Builds "build/Voicemail Archiver.app". Publishes nothing.
+# OUT=<folder in this one> builds somewhere else, for example while the app in build/ is in use.
 # TEST=1 makes "build/test/Voicemail Archiver Test.app" with its own bundle ID, to try made-up data next to the real one.
 set -e -o pipefail
 cd "$(dirname "$0")"
 FLAGS=(-c release --product VoicemailArchiverApp --scratch-path .build/app)
 swift build "${FLAGS[@]}"
 BIN=$(swift build "${FLAGS[@]}" --show-bin-path)
-NAME="Voicemail Archiver" ID=io.github.axialforge.voicemail-archiver APP="build/Voicemail Archiver.app"
+NAME="Voicemail Archiver" ID=io.github.axialforge.voicemail-archiver APP="${OUT:-build}/Voicemail Archiver.app"
 [[ -n "$TEST" ]] && NAME="Voicemail Archiver Test" ID=$ID.test APP="build/test/Voicemail Archiver Test.app"
 # Never pull the app out from under someone who is using it.
 pgrep -f "$PWD/$APP/Contents/MacOS" >/dev/null && { echo "$NAME is running from $APP. Quit it first."; exit 1; }
@@ -25,8 +26,8 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>CFBundleExecutable</key><string>VoicemailArchiver</string>
   <key>CFBundleIconFile</key><string>AppIcon</string>
   <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleShortVersionString</key><string>0.1.0</string>
-  <key>CFBundleVersion</key><string>1</string>
+  <key>CFBundleShortVersionString</key><string>0.1.1</string>
+  <key>CFBundleVersion</key><string>2</string>
   <key>LSUIElement</key><true/>
   <key>NSHumanReadableCopyright</key><string>© 2026 AxialForge</string>
   <key>LSMinimumSystemVersion</key><string>14.4</string>

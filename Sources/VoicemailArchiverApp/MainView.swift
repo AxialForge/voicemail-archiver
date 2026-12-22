@@ -73,13 +73,14 @@ struct SidebarView: View {
         @Bindable var model = model
         List(selection: $model.section) {
             row(.home)
-            Section("Voicemails") { ForEach(AppModel.Scope.allCases) { s in row(.list(s)).badge(model.voicemails.count(where: s.includes)) } }.collapsible(false)
+            Section("Voicemails") { ForEach(AppModel.Scope.allCases) { s in row(.list(s), count: model.voicemails.count(where: s.includes)) } }.collapsible(false)
             Section("Archive") { row(.backup); row(.settings) }.collapsible(false)
         }
         .safeAreaInset(edge: .bottom, spacing: 0) { CheckStatusView() }
     }
 
-    private func row(_ s: AppModel.Section) -> some View { Label(s.name, systemImage: s.symbol).tag(s) }
+    /// The tag comes last. With the badge outside it, clicks on the row do nothing.
+    private func row(_ s: AppModel.Section, count: Int = 0) -> some View { Label(s.name, systemImage: s.symbol).badge(count).tag(s) }
 }
 
 struct CheckStatusView: View {
