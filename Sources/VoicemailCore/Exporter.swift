@@ -114,7 +114,7 @@ public final class Exporter {
     private func facts(_ v: Voicemail, _ played: String?, _ original: String?) -> [String: Any] {
         var d: [String: Any] = ["received": ISO8601DateFormatter().string(from: Date(timeIntervalSince1970: Double(v.receivedAt) / 1000)), "caller": caller(v), "seconds": v.duration,
                                 "video": v.isVideo, "mailbox": Self.name(v.mailbox)]
-        d["number"] = v.caller; d["transcript"] = v.transcript; d["file"] = played; d["original"] = original
+        d["number"] = v.caller; d["transcript"] = v.words; if v.words != nil { d["transcriptBy"] = v.isWrittenHere ? "Mac" : "Apple" }; d["file"] = played; d["original"] = original
         return d
     }
 
@@ -135,7 +135,7 @@ public final class Exporter {
         if let file, let address = file.addingPercentEncoding(withAllowedCharacters: .alphanumerics.union(.init(charactersIn: "/-._"))) {
             out += v.isVideo ? "<video controls preload=\"none\" src=\"\(address)\"></video>" : "<audio controls preload=\"none\" src=\"\(address)\"></audio>"
         } else { out += "<p class=\"f\">No recording</p>" }
-        return out + (v.transcript.map { "<p>\(Self.escape($0))</p>" } ?? "<p class=\"f\">No transcript</p>") + "</article>"
+        return out + (v.words.map { "<p>\(Self.escape($0))</p>" + (v.isWrittenHere ? "<p class=\"f\">Written by this Mac. It may contain mistakes.</p>" : "") } ?? "<p class=\"f\">No transcript</p>") + "</article>"
     }
 
     private func page(_ title: String, _ rows: [String]) -> String {

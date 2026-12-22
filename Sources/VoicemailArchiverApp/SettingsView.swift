@@ -17,6 +17,7 @@ struct SettingsView: View {
                     Text("Check for new voicemails")
                     Text("Overdue checks run at login and after sleep.")
                 }
+                TranscriptRow()
                 StartAtLoginRow()
                 ReminderRow()
             }
@@ -62,6 +63,28 @@ private struct SecuritySection: View {
         } header: { Text("Security") } footer: {
             Label("Checks keep running while locked. Only seeing and hearing the voicemails needs you.", systemImage: "arrow.triangle.2.circlepath").formFooter()
         }
+    }
+}
+
+private struct TranscriptRow: View {
+    @Environment(AppModel.self) private var model
+    @State private var state = OnDeviceSpeech.State.ready
+    private var detail: String {
+        switch state {
+        case .ready: "For voicemails without one, with the speech model on this Mac. Nothing is sent anywhere."
+        case .needsNewerMacOS: "This needs macOS 26 or later."
+        case .noModel: "macOS has no speech model for your language on this Mac."
+        }
+    }
+
+    var body: some View {
+        Toggle(isOn: Bindable(model.settings).writesTranscripts) {
+            Text("Write missing transcripts")
+            Text(detail)
+        }
+        .disabled(state != .ready)
+        .task { state = await OnDeviceSpeech.state() }
+        .onChange(of: model.settings.writesTranscripts) { _, on in if on { Task { await model.writeTranscripts() } } }
     }
 }
 

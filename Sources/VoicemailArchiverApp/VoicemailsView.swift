@@ -68,7 +68,7 @@ struct VoicemailRow: View {
                     Spacer(minLength: 4)
                     Text(Format.brief(voicemail.receivedAt)).font(.callout).foregroundStyle(.secondary)
                 }
-                Text(voicemail.transcript ?? "No transcript").font(.callout).foregroundStyle(.secondary).lineLimit(2)
+                Text(voicemail.words ?? "No transcript").font(.callout).foregroundStyle(.secondary).lineLimit(2)
                 HStack(spacing: 6) {
                     if voicemail.isVideo { Label("Video", systemImage: "video").labelStyle(.titleAndIcon) }
                     Text(Format.length(voicemail.duration))
@@ -91,7 +91,7 @@ private struct VoicemailMenu: View {
         Button("Save a Copy…") { model.saveCopy(of: voicemail) }.disabled(voicemail.recording == nil)
         Button(voicemail.isFavorite ? "Remove from Favorites" : "Add to Favorites") { Task { await model.setFavorite(!voicemail.isFavorite, voicemail) } }
         Divider()
-        Button("Copy Transcript") { copy(voicemail.transcript) }.disabled(voicemail.transcript == nil)
+        Button("Copy Transcript") { copy(voicemail.words) }.disabled(voicemail.words == nil)
         Button("Copy Number") { copy(voicemail.caller) }.disabled(voicemail.caller == nil)
     }
 }
@@ -189,16 +189,22 @@ private struct VideoSurface: NSViewRepresentable {
 private struct TranscriptView: View {
     let voicemail: Voicemail
     @Environment(AppModel.self) private var model
+    private var isUnsure: Bool { (voicemail.own?.confidence ?? 1) < 0.6 }
+    private var missing: String {
+        if voicemail.hasUnreadTranscript { return "There is a transcript, but in a form this version cannot read. It is archived all the same." }
+        guard let own = voicemail.own else { return "The phone made no transcript." }
+        return own.problem.map { "The phone made no transcript. \($0)" } ?? "The phone made no transcript, and this Mac heard no words in it."
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
                 Text("Transcript").font(.headline)
                 Spacer()
-                if voicemail.transcript != nil { Button("Copy", systemImage: "doc.on.doc") { copy(voicemail.transcript) }.buttonStyle(.borderless) }
+                if voicemail.words != nil { Button("Copy", systemImage: "doc.on.doc") { copy(voicemail.words) }.buttonStyle(.borderless) }
             }
-            let timed = voicemail.parts.filter { $0.start != nil }
-            if timed.count > 1, timed.count == voicemail.parts.count {
+            let timed = voicemail.wordParts.filter { $0.start != nil }
+            if timed.count > 1, timed.count == voicemail.wordParts.count {
                 TimelineView(.animation(minimumInterval: 0.2, paused: !model.player.isPlaying)) { _ in
                     let _ = model.player.jumps, now = model.player.time, current = model.player.isPlaying || now > 0 ? timed.lastIndex { $0.start! <= now + 0.05 } : nil
                     VStack(alignment: .leading, spacing: 2) {
@@ -212,8 +218,19 @@ private struct TranscriptView: View {
                     }
                     .padding(.horizontal, -8)
                 }
-            } else if let text = voicemail.transcript { Text(text).textSelection(.enabled) } else {
-                Text(voicemail.hasUnreadTranscript ? "There is a transcript, but in a form this version cannot read. It is archived all the same." : "The phone made no transcript.").foregroundStyle(.secondary)
+            } else if let text = voicemail.words { Text(text).textSelection(.enabled) } else {
+                Text(missing).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            }
+            if voicemail.isWrittenHere {
+                Label(isUnsure ? "Written by this Mac, which was not sure about it. Listen to be certain." : "Written by this Mac, because the phone made no transcript. It can contain mistakes.", systemImage: "desktopcomputer")
+                    .font(.callout).foregroundStyle(isUnsure ? AnyShapeStyle(Palette.warningText) : AnyShapeStyle(.secondary)).fixedSize(horizontal: false, vertical: true)
+            }
+            if voicemail.transcript == nil, voicemail.recording != nil {
+                HStack {
+                    Button(voicemail.own == nil ? "Write Transcript" : "Write Again") { Task { await model.writeTranscripts(only: voicemail.id) } }.disabled(model.isWriting)
+                    if model.isWriting { ProgressView().controlSize(.small) }
+                    if let problem = model.writeProblem { Text(problem).font(.callout).foregroundStyle(Palette.warningText) }
+                }
             }
         }
         .font(.system(size: 15))

@@ -3,7 +3,7 @@ import Foundation
 /// The words of a voicemail, from the formats Apple uses. The original bytes are always archived too,
 /// so a format this does not know can be read by a later version.
 public struct Transcript: Equatable, Sendable {
-    public struct Part: Equatable, Sendable { public let text: String, start: Double? }
+    public struct Part: Codable, Equatable, Sendable { public let text: String, start: Double? }
     public var text: String
     public var parts: [Part] = []
 

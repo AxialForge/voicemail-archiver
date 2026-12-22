@@ -6,6 +6,7 @@ A Mac app that keeps a permanent encrypted archive of the voicemails in your Mac
 - **Encrypted.** SQLCipher database, AES-GCM recordings, key in the Keychain, and a recovery key you keep.
 - **Nothing archived is ever deleted**, also when Apple or you remove a voicemail from the Phone app.
 - **Says when it is safe to delete.** Only if the last check was good, the recording reads back byte for byte, and a backup that has it was read back too. Any doubt means no.
+- **Writes missing transcripts** with Apple's speech model on the Mac (macOS 26 or later, for the Mac's own language). Nothing is sent or downloaded. They are marked as the Mac's own, and Apple's transcript is shown instead if one arrives.
 - **By date or by person**, with favorites.
 - **No network connections.** Works by itself from the menu bar, locks with Touch ID, makes encrypted backups, and exports to a web page with recordings that play anywhere.
 

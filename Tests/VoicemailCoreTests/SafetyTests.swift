@@ -82,15 +82,26 @@ final class SafetyTests: StoreTestCase {
         XCTAssertEqual(try all().count(where: \.isFavorite), 0)
     }
 
+    func testAnArchiveFromVersion02() throws {
+        try add("words"); try check()
+        try archive.setFavorite(true, all()[0].id)
+        let before = try all()
+        try archive.db.execute("DROP TABLE own_transcript; PRAGMA user_version = 2")
+        archive = nil
+        archive = try Archive.open(at: folder, key: key)
+        XCTAssertEqual(try all(), before)
+        XCTAssertEqual(try check(), RunSummary())
+    }
+
     /// The owner's archive was made by 0.1. Opening it with this version must keep everything.
     func testAnArchiveFromTheFirstVersion() throws {
         try add("old words", box: 2); try check()
         let before = try all(), sound = try bytes(before[0])
         // Back to how 0.1 left it.
-        try archive.db.execute("DROP TABLE favorite; ALTER TABLE voicemail DROP COLUMN changed_at; PRAGMA user_version = 1")
+        try archive.db.execute("DROP TABLE own_transcript; DROP TABLE favorite; ALTER TABLE voicemail DROP COLUMN changed_at; PRAGMA user_version = 1")
         archive = nil
         archive = try Archive.open(at: folder, key: key)
-        XCTAssertEqual(try archive.db.integer("PRAGMA user_version"), 2)
+        XCTAssertEqual(try archive.db.integer("PRAGMA user_version"), 3)
         XCTAssertEqual(try all(), before)
         XCTAssertEqual(try bytes(all()[0]), sound)
         XCTAssertEqual(try archive.verify(), [])

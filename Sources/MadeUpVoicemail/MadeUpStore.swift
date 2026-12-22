@@ -82,7 +82,7 @@ public final class MadeUpStore {
     public static func video() -> Data { Data([0, 0, 0, 20]) + Data("ftypqt  ".utf8) + Data(count: 500) }
 
     /// Enough to see every kind of row in the app.
-    public static func demo(at home: URL, movie: Data?) throws {
+    public static func demo(at home: URL, movie: Data?, spoken: Data? = nil) throws {
         let store = try MadeUpStore(at: home), now = Date(), day = 86_400.0
         typealias Row = (from: String?, ago: Double, box: Int64, read: Bool, words: [(String, Double)])
         let rows: [Row] = [
@@ -103,6 +103,8 @@ public final class MadeUpStore {
                           sound: sound(seconds: length, seed: UInt8(i + 1)), mailbox: r.box, isRead: r.read, copyInAssets: i % 2 == 0)
         }
         if let movie { try store.add(UUID(), from: "maya@example.com", at: now.addingTimeInterval(-3 * day), seconds: 4, words: words([("Look at this view!", 0.5)]), sound: movie, video: true) }
+        // Real words, but no transcript.
+        if let spoken { try store.add(UUID(), from: "+12165550166", at: now.addingTimeInterval(-0.5 * day), seconds: 9, words: nil, sound: spoken) }
         // One that has not come down from iCloud.
         let late = try store.add(UUID(), from: "+12165550123", at: now.addingTimeInterval(-1.5 * day), seconds: 9, words: words([("Hey, call the shop when you can.", 0)]), sound: sound(seconds: 9))
         try FileManager.default.removeItem(at: store.fileURL(late))

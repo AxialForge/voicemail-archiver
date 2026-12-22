@@ -281,8 +281,8 @@ final class AppModel {
         return voicemails.filter { v in
             guard scope.includes(v) else { return false }
             guard !words.isEmpty else { return true }
-            if digits.count >= 3, !query.contains(where: \.isLetter) { return v.caller?.filter(\.isNumber).contains(digits) == true || v.transcript?.contains(query) == true }
-            let text = [caller(v), v.caller ?? "", v.transcript ?? ""].joined(separator: " ")
+            if digits.count >= 3, !query.contains(where: \.isLetter) { return v.caller?.filter(\.isNumber).contains(digits) == true || v.words?.contains(query) == true }
+            let text = [caller(v), v.caller ?? "", v.words ?? ""].joined(separator: " ")
             return words.allSatisfy { text.localizedStandardContains($0) }
         }
     }
@@ -328,6 +328,7 @@ final class AppModel {
 
     private func fixSelection() { if let v = selected, let scope, scope.includes(v) { return }; selection = nil }
     private func selectionChanged() {
+        writeProblem = nil
         guard let v = selected else { return player.stop() }
         Task { await player.load(v, reader) }
     }
@@ -415,6 +416,32 @@ final class AppModel {
         await refreshStatus()
         if lastAttempt?.succeeded == true { await bookReminder() }
         if isWindowOpen, hasNews || trigger == "manual" { await refresh() }
+        // On its own, so that a slow one never holds up the next check.
+        if lastAttempt?.succeeded == true { Task { await writeTranscripts() } }
+    }
+
+    // MARK: Missing transcripts
+
+    private(set) var isWriting = false
+    private(set) var writeProblem: String?
+
+    /// Runs after a check, also while the window is locked: the words go straight into the archive.
+    func writeTranscripts(only id: Int64? = nil) async {
+        guard !isWriting, phase == .ready, id != nil || settings.writesTranscripts else { return }
+        isWriting = true
+        defer { isWriting = false }
+        writeProblem = nil
+        let folder = folder, options = options
+        do {
+            let n = try await Task.detached(priority: .utility) {
+                switch await OnDeviceSpeech.state() {
+                case .ready: return try await TranscriptWriter(archive: try Archive.open(at: folder, keyStore: options.keyStore), listen: OnDeviceSpeech.listen).run(only: id)
+                case .needsNewerMacOS, .noModel: return -1
+                }
+            }.value
+            if n < 0, id != nil { writeProblem = "This Mac has no speech model for your language, or its macOS is older than version 26." }
+            if n > 0, isWindowOpen { await refresh() }
+        } catch { if id != nil { writeProblem = "It did not work this time. Try again later." } }
     }
 
     // MARK: The reminder

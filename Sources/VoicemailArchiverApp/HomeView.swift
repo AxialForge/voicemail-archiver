@@ -71,7 +71,7 @@ private struct HomeAttention: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        let missing = model.voicemails.first { $0.recording == nil }, unread = model.voicemails.count(where: \.hasUnreadTranscript)
+        let missing = model.voicemails.first { $0.recording == nil }, unread = model.voicemails.count { $0.hasUnreadTranscript && $0.words == nil }
         if model.backup.advice != nil || missing != nil || unread > 0 {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Worth a look").font(.headline)

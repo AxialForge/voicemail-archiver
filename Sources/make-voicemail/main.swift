@@ -32,5 +32,17 @@ func movie() async throws -> Data {
     return try Data(contentsOf: url)
 }
 
-try MadeUpStore.demo(at: home, movie: try await movie())
+/// A computer voice at phone quality.
+func voice(_ text: String) throws -> Data {
+    let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".wav"), say = Process()
+    defer { try? FileManager.default.removeItem(at: url) }
+    say.executableURL = URL(fileURLWithPath: "/usr/bin/say")
+    say.arguments = ["-o", url.path, "--data-format=LEI16@8000", text]
+    try say.run()
+    say.waitUntilExit()
+    return try Data(contentsOf: url)
+}
+
+try MadeUpStore.demo(at: home, movie: try await movie(),
+                     spoken: try voice("Hi, this is Karen from the library. The book you asked for is here. We can hold it until Saturday. Thank you."))
 print("Made-up voicemails: \(home.path)")

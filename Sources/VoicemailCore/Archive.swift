@@ -9,7 +9,7 @@ public final class Archive {
     public let media: MediaStore
     let databaseKey: Data
 
-    static let schemaVersion: Int64 = 2
+    static let schemaVersion: Int64 = 3
     private static let info = "archive.json"
 
     /// Creates an archive and saves its key. Show `key.recoveryKey` to the user once.
@@ -65,7 +65,8 @@ public final class Archive {
         guard version <= Self.schemaVersion else { throw ArchiveError.newerArchive(version) }
         if version < 1 { try db.transaction { try db.execute(Self.schema1 + "PRAGMA user_version = 1;") } }
         if version < 2 { try db.transaction { try db.execute(Self.schema2 + "PRAGMA user_version = 2;") } }
-        // Later formats: add `if version < 3 { ... }`. Never edit an older step: real archives use them.
+        if version < 3 { try db.transaction { try db.execute(Self.schema3 + "PRAGMA user_version = 3;") } }
+        // Later formats: add `if version < 4 { ... }`. Never edit an older step: real archives use them.
     }
 
     /// One writer at a time, across processes. Released when dropped, or when the process dies.
@@ -76,6 +77,14 @@ public final class Archive {
         guard flock(fd, LOCK_EX | LOCK_NB) == 0 else { close(fd); throw ArchiveError.alreadyRunning }
         return Lock(fd)
     }
+
+    static let schema3 = """
+    -- Words this Mac wrote down itself. It can always be made again, so it needs no history. `sha256` is the recording it was made from.
+    CREATE TABLE own_transcript (
+      voicemail_id INTEGER PRIMARY KEY REFERENCES voicemail(id), sha256 TEXT NOT NULL, text TEXT NOT NULL, parts TEXT NOT NULL,
+      confidence REAL, problem TEXT, made_at INTEGER NOT NULL);
+
+    """
 
     static let schema2 = """
     -- When the words or the caller last changed here. A backup from before that moment does not have them.

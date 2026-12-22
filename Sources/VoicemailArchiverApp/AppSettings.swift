@@ -29,6 +29,8 @@ final class AppSettings {
         case date = "Date", person = "Person"
         var id: Self { self }
     }
+    /// Whether this Mac writes down voicemails that came without words.
+    var writesTranscripts: Bool { didSet { defaults.set(writesTranscripts, forKey: "writesTranscripts") } }
     /// How the lists are arranged.
     var arrangement: Arrangement { didSet { defaults.set(arrangement.rawValue, forKey: "arrangement") } }
 
@@ -42,6 +44,7 @@ final class AppSettings {
         self.defaults = defaults
         interval = (defaults.object(forKey: "checkInterval") as? Int).flatMap(Interval.init) ?? .quarterHour
         isPaused = defaults.bool(forKey: "checksPaused")
+        writesTranscripts = defaults.object(forKey: "writesTranscripts") as? Bool ?? true
         arrangement = defaults.string(forKey: "arrangement").flatMap(Arrangement.init) ?? .date
         theme = defaults.string(forKey: "theme").flatMap(Theme.init) ?? .system
         reminderDays = defaults.object(forKey: "reminderDays") as? Int ?? 3
