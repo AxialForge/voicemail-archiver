@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voicemail Archiver: keep your voicemails for good</title>
+<meta name="description" content="Voicemail Archiver is a free, open-source Mac app that keeps a permanent, encrypted copy of the voicemails in your Mac&#x27;s Phone app.">
+<link rel="icon" href="images/icon.png" type="image/png">
+<link rel="stylesheet" href="assets/site.css?v=1">
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <a class="brand" href="./"><img src="images/icon.png" alt="">Voicemail Archiver</a>
+    <nav aria-label="Site">
+      <a href="#features" class="opt">Features</a>
+      <a href="#install">Install</a>
+      <a href="guide.html">How to use</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="releases.html">Releases</a>
+      <a href="https://github.com/AxialForge/voicemail-archiver" class="opt">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="in">
+    <div>
+      <img class="appicon" src="images/icon.png" alt="">
+      <h1>Keep your voicemails for good.</h1>
+      <p class="lede">Voicemail Archiver keeps a permanent, encrypted copy of the voicemails in your Mac's Phone app: the recording, the caller, the date and the transcript. Delete one, or lose one, and it is still there.</p>
+      <div class="cta">
+        <a class="btn pri" href="https://github.com/AxialForge/voicemail-archiver/releases/latest/download/VoicemailArchiver.dmg">Download the beta</a>
+        <a class="btn ghost" href="guide.html">How to use it</a>
+      </div>
+      <p class="meta">Free and open source (MIT) · macOS 14.4 or later, used so far on macOS 27 · About 4.5 MB</p>
+    </div>
+    <img class="shot" src="images/voicemails.jpg" width="1080" height="720" alt="The voicemail list next to a player with its transcript and a safe-to-delete check">
+  </div>
+</section>
+
+<section class="band" id="features">
+  <div class="in">
+    <div class="note" role="note"><strong>This is a beta.</strong><p>It has been used on one Mac, with one person's real voicemails, so far. Keep a backup, and read <a href="guide.html#before-you-delete-anything">Before you delete anything</a> before you rely on it.</p></div>
+
+    <div class="feature">
+      <div class="text"><h2>Voicemails you can read and hear</h2><p>Sentences light up as they are spoken, and a click on one jumps there. If Apple left no transcript, your Mac writes one with Apple's speech model, on the device, and marks it as its own.</p><p>Voicemails are sorted into Voicemail, Deleted and Spam as in the Phone app, with favorites, by date or by person.</p></div>
+      <img class="shot detail" src="images/detail.jpg" width="434" height="586" loading="lazy" alt="A voicemail open in the player, with its transcript and the three safe-to-delete checks">
+    </div>
+    <div class="feature flip">
+      <div class="text"><h2>Know when it is safe to delete</h2><p>Every voicemail says whether you can delete it for good. The answer is green only when it is archived, its recording was read back whole, and it is in a checked backup on another disk.</p><p>Home gives one answer for the Phone app's whole Deleted list.</p></div>
+      <img class="shot" src="images/home.jpg" width="1080" height="720" loading="lazy" alt="The Home screen with archive totals, a backup warning and the state of the Deleted list">
+    </div>
+    <p class="small mute">The pictures show made-up people and voicemails.</p>
+
+    <div class="grid g3">
+      <div class="card"><h3>Works by itself</h3><p>Checks every 15 minutes from the menu bar, after sleep and at login. Later checks only add.</p></div>
+      <div class="card"><h3>Encrypted on disk</h3><p>The database and every recording are encrypted. The key is in your Keychain, and you hold a recovery key.</p></div>
+      <div class="card"><h3>Backups that are tested</h3><p>Encrypted, to a drive, a network share or iCloud Drive. Each one is read back right after it is made.</p></div>
+      <div class="card"><h3>Opens without this app</h3><p>Export everything as a web page with recordings that play almost anywhere, or save a copy of one.</p></div>
+      <div class="card"><h3>Locks</h3><p>Touch ID or your Mac password guards the window, while checks keep running.</p></div>
+      <div class="card"><h3>FaceTime messages too</h3><p>macOS keeps FaceTime video messages in the same place, so they are archived as well.</p></div>
+    </div>
+
+    <h3>What it cannot do</h3>
+    <ul>
+<li>Save a voicemail that was erased for good before this Mac got it and checked it.</li>
+<li>Read voicemails that do not show up in your Mac's Phone app.</li>
+<li>Put voicemails back into the Phone app.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band alt" id="permissions">
+  <div class="in">
+    <h2>What it asks for, and why</h2>
+    <div class="scroll">
+    <table class="tbl">
+      <thead><tr><th>Permission</th><th>What it is for</th><th>If you say no</th></tr></thead>
+      <tbody>
+        <tr><td>Full Disk Access</td><td>Reading voicemails, recordings and transcripts. macOS protects them, and this is the only way in.</td><td>The app cannot archive anything.</td></tr>
+        <tr><td>Contacts (optional)</td><td>Showing names instead of numbers. Names are not stored in the archive.</td><td>You see numbers.</td></tr>
+        <tr><td>Start at login (optional)</td><td>Checking without you having to open the app.</td><td>Open it yourself. It only checks while it runs.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Full Disk Access would let the app read far more than it does. macOS has no smaller permission that covers this. <a href="privacy.html">See exactly what it reads and stores</a>, or check the <a href="https://github.com/AxialForge/voicemail-archiver">source code</a>.</p>
+  </div>
+</section>
+
+<section class="band" id="install">
+  <div class="in">
+    <h2>Install Voicemail Archiver</h2>
+    <div class="grid g2">
+      <div>
+        <h3>What you need</h3>
+        <ul><li><strong>A Mac whose Phone app shows your voicemails.</strong> If they do not show up there, the app cannot read them.</li><li><strong>macOS 14.4 or later.</strong> It has been used only on macOS 27 with Apple silicon. Older versions may not keep voicemail in a place it knows, and Intel Macs have not been tried.</li><li><strong>Full Disk Access.</strong></li><li>For missing transcripts: macOS 26 or later, with Apple's speech model for your Mac's language already on it.</li></ul>
+        <div class="note good" role="note"><strong>Signed and notarized</strong><p>The app is signed with a Developer ID and checked by Apple's notary service, so it opens normally. That is a check for malware, not an App Store review.</p></div>
+      </div>
+      <div>
+        <h3>Steps</h3>
+        <ol class="steps">
+          <li>Check that your voicemails show up and play in the Mac's Phone app.</li>
+          <li><a href="https://github.com/AxialForge/voicemail-archiver/releases/latest/download/VoicemailArchiver.dmg">Download VoicemailArchiver.dmg</a>, open it, and drag <strong>Voicemail Archiver</strong> to <strong>Applications</strong>.</li>
+          <li>Open it and follow the setup: allow Full Disk Access and choose a folder for the archive.</li>
+          <li><strong>Save the recovery key somewhere other than this Mac.</strong> Nobody can recover it for you.</li>
+          <li>Add a <a href="guide.html#backups">backup</a> on another disk.</li>
+        </ol>
+        <p>Before you start, read <a href="privacy.html#acknowledge">what you accept by using it</a>. The <a href="guide.html">guide</a> covers every step in detail.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="faq">
+  <div class="in">
+    <h2>Questions</h2>
+    <details><summary>Does anything leave my Mac?</summary><p>No, unless you make a backup or an export yourself. The app makes no network connections of its own. <a href="privacy.html">Read the full privacy page</a>.</p></details>
+    <details><summary>Will it bring back a voicemail I already lost?</summary><p>Only if this Mac still has it. A voicemail erased for good before the first check cannot be saved.</p></details>
+    <details><summary>Some voicemails say "not on this Mac". Why?</summary><p>The recording exists only in iCloud. Play it once in the Phone app, and the next check will pick it up.</p></details>
+    <details><summary>How accurate are the transcripts?</summary><p>Expect mistakes, above all in names and numbers. Those written by your Mac say so. Listen before you rely on one.</p></details>
+    <details><summary>How do I update?</summary><p>The app never goes online, so it cannot tell you about new versions. <strong>Help &gt; Look for a New Version</strong> opens the download page. Quit the app, then drag the new one to Applications. Your archive stays as it is.</p></details>
+    <details><summary>Why isn't it on the Mac App Store?</summary><p>App Store apps must run in Apple's sandbox, which keeps them away from voicemail. Reading it is the whole point of this app, so it is released here instead, free, with its source code public.</p></details>
+    <details><summary>I lost my recovery key. What now?</summary><p>While this Mac still works, the app can show it again under Settings &gt; Security. If the Mac or its Keychain is gone too, nothing can open the archive or its backups.</p></details>
+    <details><summary>Where do I report a problem?</summary><p>Open an issue on <a href="https://github.com/AxialForge/voicemail-archiver/issues">GitHub</a>. Issues are public: never attach your archive, your recovery key, or screenshots of real voicemails. Report security problems privately with <strong>Report a vulnerability</strong> under the repository's <a href="https://github.com/AxialForge/voicemail-archiver/security">Security tab</a>.</p></details>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="in">
+    <span>Voicemail Archiver · MIT License · © 2026 <a href="https://axialforge.github.io/">AxialForge</a></span>
+    <a href="guide.html">How to use</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="https://github.com/AxialForge/voicemail-archiver">Source code</a>
+    <a href="https://github.com/AxialForge/voicemail-archiver/issues">Report a problem</a>
+    <span class="r">This site uses no cookies, trackers or outside fonts.</span>
+    <span class="legal">Voicemail Archiver is not made by, or connected to, Apple. FaceTime, iCloud, iPhone and Touch ID are trademarks of Apple Inc.</span>
+  </div>
+</footer>
+
+</body>
+</html>

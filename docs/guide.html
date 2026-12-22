@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to use Voicemail Archiver</title>
+<meta name="description" content="Set up Voicemail Archiver, back it up, know when it is safe to delete, restore on a new Mac, and fix common problems.">
+<link rel="icon" href="images/icon.png" type="image/png">
+<link rel="stylesheet" href="assets/site.css?v=1">
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <a class="brand" href="./"><img src="images/icon.png" alt="">Voicemail Archiver</a>
+    <nav aria-label="Site">
+      <a href="./#features" class="opt">Features</a>
+      <a href="./#install">Install</a>
+      <a href="guide.html" aria-current="page">How to use</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="releases.html">Releases</a>
+      <a href="https://github.com/AxialForge/voicemail-archiver" class="opt">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero slim">
+  <div class="in">
+    <div>
+      <h1>How to use it</h1>
+      <p class="lede">From first setup to moving to a new Mac. New here? Do the first two sections, then add a backup.</p>
+    </div>
+  </div>
+</section>
+
+<div class="band">
+  <div class="in doc">
+    <nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#setting-up">Setting up</a></li><li><a href="#before-you-delete-anything">Before you delete anything</a></li><li><a href="#checks">Checks</a></li><li><a href="#transcripts">Transcripts</a></li><li><a href="#finding-things">Finding things</a></li><li><a href="#getting-everything-out">Getting everything out</a></li><li><a href="#new-versions">New versions</a></li><li><a href="#backups">Backups</a></li><li><a href="#restoring-or-moving-to-a-new-mac">Restoring, or moving to a new Mac</a></li><li><a href="#if-something-goes-wrong">If something goes wrong</a></li><li><a href="#removing-the-app">Removing the app</a></li></ul></nav>
+    <div class="prose">
+    <section id="setting-up">
+<h2>Setting up</h2>
+<ol class="steps">
+<li><strong>Check that your voicemails show up and play in the Mac's Phone app.</strong> If they do not, turn on Phone &amp; FaceTime on your iPhone under Settings &gt; your name &gt; iCloud &gt; See All, and give it time to sync.</li>
+<li><strong>Allow Full Disk Access.</strong> Click <strong>Open System Settings</strong> on the setup screen and turn on Voicemail Archiver. If it is not in the list, click <strong>+</strong> and pick it from Applications. Then quit and reopen the app.</li>
+<li><strong>Choose a folder</strong> on this Mac or an attached drive. Network and cloud folders are for backups only: a live database can break there.</li>
+<li><strong>Save the recovery key</strong> in a password manager or on paper. It is the only way to open your archive or a backup if this Mac or its Keychain is lost. The app can show it again under Settings &gt; Security, as long as this Mac works.</li>
+</ol>
+    </section>
+
+    <section id="before-you-delete-anything">
+<h2>Before you delete anything</h2>
+<p>Every voicemail in the app says whether it is safe to delete for good. The answer is green only when all of this is true:</p>
+<ol class="steps">
+<li><strong>Archived:</strong> the last check worked and is less than a day old.</li>
+<li><strong>Recording is whole:</strong> it was read back from the archive, and every byte is right.</li>
+<li><strong>In a checked backup:</strong> a backup on another disk has it, and was read back in the last 30 days. The app does this after every backup. A backup to iCloud Drive counts once it has been uploaded.</li>
+</ol>
+<p><strong>Home</strong> and <strong>Deleted</strong> give one answer for the Phone app's whole Deleted list. It counts what was there at the last check, so click <strong>Check Now</strong> right before you empty the list.</p>
+<p>Also play a few yourself.</p>
+<div class="note" role="note"><strong>Deleting cannot be undone</strong><p>Erasing a voicemail in the Phone app usually erases it on your iPhone too. It cannot be put back.</p></div>
+    </section>
+
+    <section id="checks">
+<h2>Checks</h2>
+<p>The app checks every 15 minutes, after sleep and at login. You can change this in Settings, or pause it from the menu bar. Closing the window does not stop it. <strong>Quit</strong> does.</p>
+<ul>
+<li>If no check has run for 3 days, you get a reminder.</li>
+<li>A recording that is "not on this Mac" exists only in iCloud. Play it once in the Phone app. Every check tries again.</li>
+<li>FaceTime video messages are kept in the same place as voicemails, so they are archived too.</li>
+</ul>
+    </section>
+
+    <section id="transcripts">
+<h2>Transcripts</h2>
+<p>Apple's transcript is shown if there is one. If there is none, this Mac writes one with Apple's speech model. Nothing is sent or downloaded. It says "Written by this Mac" below the text, because it can contain mistakes: listen before you rely on a name or a number. It only knows the language your Mac is set to. <strong>Write Again</strong> repeats it, and Settings turns it off.</p>
+    </section>
+
+    <section id="finding-things">
+<h2>Finding things</h2>
+<p>Search looks at names, numbers and words in the open list. Switch between <strong>By Date</strong> and <strong>By Person</strong> above it. All numbers and addresses on one contact card count as one person. Click the star to add a voicemail to <strong>Favorites</strong>.</p>
+    </section>
+
+    <section id="getting-everything-out">
+<h2>Getting everything out</h2>
+<p><strong>File &gt; Export Everything</strong> makes a folder with a web page, the recordings as M4A, and Apple's original files. You do not need this app to use it. It is not encrypted. <strong>Save a Copy</strong> does the same for one recording.</p>
+    </section>
+
+    <section id="new-versions">
+<h2>New versions</h2>
+<p>The app never goes online, so it cannot tell you about new versions. <strong>Help &gt; Look for a New Version</strong> opens the download page in your browser.</p>
+    </section>
+
+    <section id="backups">
+<h2>Backups</h2>
+<p>Add a drive, network share or iCloud Drive under <strong>Backup</strong>. Backups run by themselves when the Mac is on power and the place can be reached.</p>
+<ul>
+<li>Everything in a backup is encrypted. Your recovery key opens it.</li>
+<li>It keeps 7 daily, 4 weekly and 12 monthly restore points.</li>
+<li>Every backup is read back right away to prove it can be restored. <strong>Verify</strong> does it again.</li>
+<li>A backup on the same disk as the archive does not help if that disk fails.</li>
+</ul>
+    </section>
+
+    <section id="restoring-or-moving-to-a-new-mac">
+<h2>Restoring, or moving to a new Mac</h2>
+<p>Click <strong>Restore…</strong> under Backup, or <strong>Restore from a backup instead…</strong> on the setup screen of a new Mac. Pick the backup, a restore point and a folder. On a new Mac, type the recovery key. The app restores into a new folder and never changes an existing archive.</p>
+<p>Only one Mac should write to an archive.</p>
+    </section>
+
+    <section id="if-something-goes-wrong">
+<h2>If something goes wrong</h2>
+<div class="scroll"><table class="tbl">
+<thead>
+<tr>
+<th>What you see</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Cannot read … Turn on Full Disk Access"</td>
+<td>Turn it on in System Settings &gt; Privacy &amp; Security, then quit and reopen the app. If it is already on, turn it off and on again.</td>
+</tr>
+<tr>
+<td>"No voicemail was found on this Mac"</td>
+<td>See step 1 of Setting up.</td>
+</tr>
+<tr>
+<td>"a layout this version does not know"</td>
+<td>A macOS update changed how voicemail is stored. Your archive was not touched. Look for a new version, or <a href="https://github.com/AxialForge/voicemail-archiver/issues">report it</a>.</td>
+</tr>
+<tr>
+<td>"This archive's key was not found"</td>
+<td>Enter your recovery key.</td>
+</tr>
+<tr>
+<td>Numbers instead of names</td>
+<td>Allow Contacts in System Settings &gt; Privacy &amp; Security.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="note" role="note"><p>When you report a problem, never attach your archive, a recovery key, or screenshots of real voicemails.</p></div>
+    </section>
+
+    <section id="removing-the-app">
+<h2>Removing the app</h2>
+<p>Turn off <strong>Start at login</strong> in Settings, quit the app, and move it to the Trash. The archive folder stays until you delete it. The key stays in your Keychain, as "Voicemail Archiver key".
+ <strong>Without that key or your recovery key, nothing can open the archive again.</strong></p>
+    </section>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="in">
+    <span>Voicemail Archiver · MIT License · © 2026 <a href="https://axialforge.github.io/">AxialForge</a></span>
+    <a href="guide.html">How to use</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="https://github.com/AxialForge/voicemail-archiver">Source code</a>
+    <a href="https://github.com/AxialForge/voicemail-archiver/issues">Report a problem</a>
+    <span class="r">This site uses no cookies, trackers or outside fonts.</span>
+    <span class="legal">Voicemail Archiver is not made by, or connected to, Apple. FaceTime, iCloud, iPhone and Touch ID are trademarks of Apple Inc.</span>
+  </div>
+</footer>
+
+</body>
+</html>

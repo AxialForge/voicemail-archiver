@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voicemail Archiver releases</title>
+<meta name="description" content="Every version of Voicemail Archiver, what changed, and how to check your download.">
+<link rel="icon" href="images/icon.png" type="image/png">
+<link rel="stylesheet" href="assets/site.css?v=1">
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <a class="brand" href="./"><img src="images/icon.png" alt="">Voicemail Archiver</a>
+    <nav aria-label="Site">
+      <a href="./#features" class="opt">Features</a>
+      <a href="./#install">Install</a>
+      <a href="guide.html">How to use</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="releases.html" aria-current="page">Releases</a>
+      <a href="https://github.com/AxialForge/voicemail-archiver" class="opt">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero slim">
+  <div class="in">
+    <div>
+      <h1>Releases</h1>
+      <p class="lede">Every public version and what changed in it. Only the latest release gets fixes.</p>
+    </div>
+  </div>
+</section>
+
+<div class="band">
+  <div class="in">
+    <a class="btn pri" href="https://github.com/AxialForge/voicemail-archiver/releases/latest/download/VoicemailArchiver.dmg">Download the latest version</a>
+
+    <article class="rel" id="v0.3.1">
+      <header><h2>0.3.1</h2><span class="pill">Latest</span><span class="mute small">December 2026 · beta · First public release</span></header>
+      <h3>New</h3>
+<ul>
+<li>Archives voicemails from the Mac's Phone app, encrypted, from the menu bar: recording, caller, date, length, transcript, and whether it was spam or deleted</li>
+<li>Plays them with sentences that light up, and FaceTime video messages too</li>
+<li>Writes missing transcripts on the Mac</li>
+<li>Says when a voicemail, or the whole Deleted list, is safe to delete</li>
+<li>Favorites, and lists by date or by person</li>
+<li>Export to a web page, and copies as M4A</li>
+<li>Encrypted backups to a drive, network share or iCloud Drive, each read back after it is made, and restore with the recovery key</li>
+<li>Touch ID lock</li>
+</ul>
+      <h3>Known limits</h3><ul><li>Used so far only on macOS 27 with Apple silicon. Other versions may keep voicemail in a place this app does not know. Intel Macs have not been tried.</li><li>Apple does not document how it stores voicemail, so a macOS update can break this. The app then stops and says so.</li><li>Transcripts written by the Mac can contain mistakes, and only work in the Mac's own language.</li><li>Backups to iCloud Drive and network shares have had little or no real use.</li></ul>
+      <p class="small"><a href="https://github.com/AxialForge/voicemail-archiver/releases/download/v0.3.1/VoicemailArchiver-0.3.1.dmg">VoicemailArchiver-0.3.1.dmg</a> · <a href="https://github.com/AxialForge/voicemail-archiver/releases/download/v0.3.1/SHA256SUMS.txt">Checksums</a> · <a href="https://github.com/AxialForge/voicemail-archiver/releases/tag/v0.3.1">Release on GitHub</a></p>
+    </article>
+
+    <h2>Check your download (optional)</h2>
+    <p>Run this in Terminal, and compare the result with the checksums file of that release:</p>
+    <pre><code>shasum -a 256 ~/Downloads/VoicemailArchiver.dmg</code></pre>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="in">
+    <span>Voicemail Archiver · MIT License · © 2026 <a href="https://axialforge.github.io/">AxialForge</a></span>
+    <a href="guide.html">How to use</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="https://github.com/AxialForge/voicemail-archiver">Source code</a>
+    <a href="https://github.com/AxialForge/voicemail-archiver/issues">Report a problem</a>
+    <span class="r">This site uses no cookies, trackers or outside fonts.</span>
+    <span class="legal">Voicemail Archiver is not made by, or connected to, Apple. FaceTime, iCloud, iPhone and Touch ID are trademarks of Apple Inc.</span>
+  </div>
+</footer>
+
+</body>
+</html>
