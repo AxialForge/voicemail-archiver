@@ -61,6 +61,9 @@ public final class Importer {
                     if old.gone { try db.run("UPDATE voicemail SET gone_at = NULL WHERE id = ?", .int(old.id)) }
                     guard old.fingerprint != fingerprint else { continue }
                     try keepOldVersion(old.id, words: words, data: data)
+                    // Being heard or moved to the trash is no reason for a new backup. New words are.
+                    try db.run("UPDATE voicemail SET changed_at = ?1 WHERE id = ?2 AND (transcript_data IS NOT ?3 AND ?3 IS NOT NULL OR caller IS NOT ?4 AND ?4 IS NOT NULL)",
+                               .int(now()), .int(old.id), data.map { .blob($0) } ?? .null, .optional(item.text("ZFROM")))
                     // A transcript or caller that Apple takes away stays here.
                     try db.run("""
                         UPDATE voicemail SET caller = COALESCE(?, caller), recipient = COALESCE(?, recipient), duration = MAX(duration, ?),

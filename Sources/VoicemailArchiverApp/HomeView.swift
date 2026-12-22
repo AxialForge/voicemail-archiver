@@ -8,6 +8,7 @@ struct HomeView: View {
                 HomeSummary()
                 HomeNumbers()
                 HomeAttention()
+                HomeTrash()
                 HomeRecent()
                 HomeChecks()
             }
@@ -41,7 +42,7 @@ private struct HomeNumbers: View {
         if let s = model.status {
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 12)], spacing: 12) {
                 Tile(value: s.voicemails.formatted(), label: "voicemails archived", symbol: "recordingtape") { model.section = .list(.all) }
-                Tile(value: s.withRecording.formatted(), label: "with a recording, \(s.bytes.formatted(.byteCount(style: .file)))", symbol: "waveform")
+                Tile(value: s.withRecording.formatted(), label: "with a recording, \(s.bytes.formatted(.byteCount(style: .file)))" + (s.identical > 0 ? ", \(s.identical) identical" : ""), symbol: "waveform")
                 Tile(value: s.withTranscript.formatted(), label: "with a transcript", symbol: "text.quote")
                 Tile(value: s.goneButKept.formatted(), label: "gone from the Phone app, kept here", symbol: "tray.full")
             }
@@ -83,6 +84,19 @@ private struct HomeAttention: View {
                 if unread > 0 {
                     Notice(title: "\(Format.count(unread, "transcript", "transcripts")) in a form this version cannot read", symbol: "text.badge.xmark", detail: "They are archived as they are, so a later version can read them.")
                 }
+            }
+        }
+    }
+}
+
+/// Whether the Phone app's Deleted list can be emptied.
+private struct HomeTrash: View {
+    @Environment(AppModel.self) private var model
+    var body: some View {
+        if model.phoneTrash.all > 0 {
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Deleted in the Phone app").font(.headline)
+                TrashBanner(isOnHome: true).clipShape(.rect(cornerRadius: 10))
             }
         }
     }

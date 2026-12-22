@@ -38,6 +38,8 @@ struct BackupDestination: Codable, Identifiable, Equatable {
     var hasWarned = false
     /// When the whole backup was last read back without a problem.
     var verifiedAt: Date?
+    /// Start of the newest backup that was there when it was read back. Anything archived later is not proven.
+    var verifiedThrough: Date?
 
     /// Never brings up a password question or connects a share by itself.
     var url: URL {
@@ -140,7 +142,22 @@ final class BackupModel {
         let now = Date()
         warnIfLate(now)
         guard running == nil, !Power.isOnBattery, let next = destinations.first(where: { $0.isDue(now) && $0.isReachable }) else { return }
-        Task { await backUp(next.id, folder: folder) }
+        Task { await backUpAndVerify(next.id, folder: folder) }
+    }
+
+    /// Voicemails are small, so every backup is read back right away.
+    func backUpAndVerify(_ id: UUID, folder: URL) async {
+        await backUp(id, folder: folder)
+        guard !stop.isSet, let d = destinations.first(where: { $0.id == id }), d.problem == nil, d.lastSuccess != nil else { return }
+        await verify(id)
+    }
+
+    /// For the question whether a voicemail can be deleted.
+    func places(archive: URL) -> [SafetyReport.Backup] {
+        destinations.map { d in
+            SafetyReport.Backup(name: d.name, verifiedThrough: d.verifiedThrough, verifiedAt: d.verifiedAt, isOnSameDisk: isSameDisk(d, as: archive),
+                                isUploaded: d.style == .files || contents[d.id].map { $0.waitingForUpload == 0 } == true)
+        }
     }
 
     func backUp(_ id: UUID, folder: URL) async {
@@ -181,8 +198,9 @@ final class BackupModel {
                 r.progress = { done, total in Task { @MainActor in self?.report(Double(done) / Double(max(total, 1))) } }
                 return try r.verify()
             }.value
-            change(id) { $0.verifiedAt = self.verified[id]?.isEmpty == true ? started : nil }
-        } catch is Cancelled {} catch { verified[id] = ["\(error)"]; change(id) { $0.verifiedAt = nil } }
+            let isWhole = verified[id]?.isEmpty == true
+            change(id) { ($0.verifiedAt, $0.verifiedThrough) = isWhole ? (started, d.lastSuccess) : (nil, nil) }
+        } catch is Cancelled {} catch { verified[id] = ["\(error)"]; change(id) { ($0.verifiedAt, $0.verifiedThrough) = (nil, nil) } }
     }
 
     private func report(_ done: Double) { running?.done = done }

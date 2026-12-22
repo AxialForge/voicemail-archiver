@@ -9,7 +9,7 @@ public final class Archive {
     public let media: MediaStore
     let databaseKey: Data
 
-    static let schemaVersion: Int64 = 1
+    static let schemaVersion: Int64 = 2
     private static let info = "archive.json"
 
     /// Creates an archive and saves its key. Show `key.recoveryKey` to the user once.
@@ -64,7 +64,8 @@ public final class Archive {
         let version = try db.integer("PRAGMA user_version")
         guard version <= Self.schemaVersion else { throw ArchiveError.newerArchive(version) }
         if version < 1 { try db.transaction { try db.execute(Self.schema1 + "PRAGMA user_version = 1;") } }
-        // Later formats: add `if version < 2 { ... }`. Never edit an older step: real archives use them.
+        if version < 2 { try db.transaction { try db.execute(Self.schema2 + "PRAGMA user_version = 2;") } }
+        // Later formats: add `if version < 3 { ... }`. Never edit an older step: real archives use them.
     }
 
     /// One writer at a time, across processes. Released when dropped, or when the process dies.
@@ -75,6 +76,13 @@ public final class Archive {
         guard flock(fd, LOCK_EX | LOCK_NB) == 0 else { close(fd); throw ArchiveError.alreadyRunning }
         return Lock(fd)
     }
+
+    static let schema2 = """
+    -- When the words or the caller last changed here. A backup from before that moment does not have them.
+    ALTER TABLE voicemail ADD COLUMN changed_at INTEGER;
+    CREATE TABLE favorite (voicemail_id INTEGER PRIMARY KEY REFERENCES voicemail(id), added_at INTEGER NOT NULL);
+
+    """
 
     static let schema1 = """
     CREATE TABLE run (

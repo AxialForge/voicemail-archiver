@@ -28,11 +28,12 @@ final class AppModel {
         }
     }
     enum Scope: String, CaseIterable, Identifiable {
-        case inbox = "Voicemail", deleted = "Deleted", spam = "Spam", all = "Everything"
+        case inbox = "Voicemail", favorites = "Favorites", deleted = "Deleted", spam = "Spam", all = "Everything"
         var id: Self { self }
         var symbol: String {
             switch self {
             case .inbox: "recordingtape"
+            case .favorites: "star"
             case .deleted: "trash"
             case .spam: "exclamationmark.octagon"
             case .all: "tray.full"
@@ -42,6 +43,7 @@ final class AppModel {
         func includes(_ v: Voicemail) -> Bool {
             switch self {
             case .inbox: v.mailbox == .inbox
+            case .favorites: v.isFavorite
             case .deleted: v.mailbox == .deleted
             case .spam: v.mailbox == .spam
             case .all: true
@@ -143,6 +145,7 @@ final class AppModel {
 
     private func loadContent() async {
         await refresh()
+        await backup.readAll() // tells whether iCloud has everything
         if !hasNames {
             hasNames = true
             await loadNames()
@@ -284,6 +287,40 @@ final class AppModel {
         }
     }
 
+    struct Person: Identifiable {
+        let id: String, name: String, voicemails: [Voicemail]
+    }
+
+    /// The open list by person, whoever called last first. All numbers on one contact card are one person.
+    var visiblePeople: [Person] {
+        var order: [String] = [], groups: [String: [Voicemail]] = [:]
+        for v in visible {
+            let key = v.caller.map { names.card(for: $0) ?? Archive.senderKey($0) } ?? ""
+            if groups[key] == nil { order.append(key) }
+            groups[key, default: []].append(v)
+        }
+        return order.map { Person(id: $0, name: caller(groups[$0]![0]), voicemails: groups[$0]!) }
+    }
+
+    func setFavorite(_ on: Bool, _ v: Voicemail) async {
+        guard !lock.isLocked, let reader else { return }
+        do { try await reader.setFavorite(on, v.id) } catch { actionProblem = "\(error)" }
+        await refresh()
+    }
+
+    // MARK: Safe to delete
+
+    /// The state of checks and backups can change at any moment, so the answer is worked out fresh.
+    func safety(of v: Voicemail) -> SafetyReport? {
+        library.safety[v.id].map { .evaluate($0, checks: .init(archivedThrough: status?.archivedThrough, lastWasGood: lastRun?.status == "ok" && checkProblem == nil), backups: backup.places(archive: folder)) }
+    }
+
+    /// The voicemails in the Phone app's Deleted list, and those of them that are not safe yet.
+    var phoneTrash: (all: Int, unsafe: [Voicemail]) {
+        let all = voicemails.filter { $0.mailbox == .deleted && $0.goneAt == nil }
+        return (all.count, all.filter { safety(of: $0)?.isSafe != true })
+    }
+
     func show(_ v: Voicemail) {
         section = .list(scope.map { $0.includes(v) ? $0 : .all } ?? Scope.allCases.first { $0.includes(v) } ?? .all)
         selection = v.id
@@ -404,6 +441,7 @@ final class AppModel {
     }
 
     func nextCheckText(now: Date) -> String {
+        let now = max(now, Date()) // a view can ask with a time from before the last check
         if isChecking { return "running now" }
         if settings.isPaused { return "paused" }
         guard let next = settings.schedule.next(after: latest, now: now) else { return "when you ask" }

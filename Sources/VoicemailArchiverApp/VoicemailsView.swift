@@ -10,10 +10,17 @@ struct VoicemailsView: View {
         @Bindable var model = model
         let items = model.visible
         HSplitView {
-            List(items, selection: $model.selection) { v in
-                VoicemailRow(voicemail: v, name: model.caller(v), showsBox: scope == .all).tag(v.id).contextMenu { VoicemailMenu(voicemail: v) }
+            List(selection: $model.selection) {
+                if model.settings.arrangement == .person {
+                    ForEach(model.visiblePeople) { p in
+                        Section { ForEach(p.voicemails, content: row) } header: {
+                            HStack { Text(p.name).lineLimit(1); Spacer(); Text(p.voicemails.count, format: .number).monospacedDigit() }.accessibilityElement(children: .combine)
+                        }
+                    }
+                } else { ForEach(items, content: row) }
             }
             .overlay { if items.isEmpty { empty } }
+            .safeAreaInset(edge: .top, spacing: 0) { if scope == .deleted, model.query.isEmpty, !items.isEmpty { TrashBanner() } }
             .frame(minWidth: 260, idealWidth: 330, maxWidth: 460)
             Group {
                 if let v = model.selected { VoicemailDetail(voicemail: v).id(v.id) } else {
@@ -22,14 +29,26 @@ struct VoicemailsView: View {
             }
             .frame(minWidth: 380, maxWidth: .infinity, maxHeight: .infinity)
         }
+        .toolbar {
+            Picker("Arrange by", selection: Bindable(model.settings).arrangement) {
+                Text("By Date").tag(AppSettings.Arrangement.date)
+                Text("By Person").tag(AppSettings.Arrangement.person)
+            }
+            .pickerStyle(.segmented).help("Arrange by date or by person")
+        }
         .searchable(text: $model.query, prompt: "Name, number or words")
         .navigationTitle(scope.rawValue).navigationSubtitle(Format.count(items.count, "voicemail", "voicemails"))
     }
 
+    /// The tag comes last, or clicks do nothing.
+    private func row(_ v: Voicemail) -> some View {
+        VoicemailRow(voicemail: v, name: model.caller(v), showsBox: scope == .all || scope == .favorites).contextMenu { VoicemailMenu(voicemail: v) }.tag(v.id)
+    }
+
     @ViewBuilder private var empty: some View {
         if !model.query.isEmpty { ContentUnavailableView.search(text: model.query) } else {
-            ContentUnavailableView(scope == .spam ? "No spam" : scope == .deleted ? "Nothing deleted" : "No voicemails yet", systemImage: scope.symbol,
-                                   description: Text(scope == .deleted ? "Voicemails you delete in the Phone app stay here." : scope == .spam ? "Voicemails that Apple files as junk appear here." : "New ones appear after a check."))
+            ContentUnavailableView(scope == .spam ? "No spam" : scope == .favorites ? "No favorites" : scope == .deleted ? "Nothing deleted" : "No voicemails yet", systemImage: scope.symbol,
+                                   description: Text(scope == .deleted ? "Voicemails you delete in the Phone app stay here." : scope == .spam ? "Voicemails that Apple files as junk appear here." : scope == .favorites ? "Click the star on a voicemail to keep it here." : "New ones appear after a check."))
         }
     }
 }
@@ -45,6 +64,7 @@ struct VoicemailRow: View {
                 HStack(spacing: 5) {
                     if !voicemail.isRead { Circle().fill(.tint).frame(width: 7, height: 7).accessibilityLabel("Not heard yet") }
                     Text(name).fontWeight(.semibold).lineLimit(1)
+                    if voicemail.isFavorite { Image(systemName: "star.fill").font(.caption).foregroundStyle(.yellow).accessibilityLabel("Favorite") }
                     Spacer(minLength: 4)
                     Text(Format.brief(voicemail.receivedAt)).font(.callout).foregroundStyle(.secondary)
                 }
@@ -69,6 +89,8 @@ private struct VoicemailMenu: View {
 
     var body: some View {
         Button("Save a Copy…") { model.saveCopy(of: voicemail) }.disabled(voicemail.recording == nil)
+        Button(voicemail.isFavorite ? "Remove from Favorites" : "Add to Favorites") { Task { await model.setFavorite(!voicemail.isFavorite, voicemail) } }
+        Divider()
         Button("Copy Transcript") { copy(voicemail.transcript) }.disabled(voicemail.transcript == nil)
         Button("Copy Number") { copy(voicemail.caller) }.disabled(voicemail.caller == nil)
     }
@@ -95,12 +117,16 @@ private struct VoicemailDetail: View {
                         if let number = v.caller, Format.phone(number) != name { Text(Format.phone(number)).foregroundStyle(.secondary).textSelection(.enabled) }
                     }
                     Spacer()
+                    Button(v.isFavorite ? "Remove from Favorites" : "Add to Favorites", systemImage: v.isFavorite ? "star.fill" : "star") { Task { await model.setFavorite(!v.isFavorite, v) } }
+                        .labelStyle(.iconOnly).buttonStyle(.borderless).font(.title3).foregroundStyle(v.isFavorite ? AnyShapeStyle(.yellow) : AnyShapeStyle(.secondary)).help(v.isFavorite ? "Remove from Favorites" : "Add to Favorites")
                     Button("Save a Copy…", systemImage: "square.and.arrow.down") { model.saveCopy(of: v) }.disabled(v.recording == nil)
                 }
                 if v.recording != nil { PlayerView(voicemail: v) } else {
                     Label("The recording is \(v.problem ?? "not here yet"). Play it once in the Phone app. Every check tries again.", systemImage: "icloud.and.arrow.down").foregroundStyle(Palette.warningText)
                 }
                 TranscriptView(voicemail: v)
+                Divider()
+                SafetyDetails(voicemail: v)
                 Divider()
                 Facts(voicemail: v)
             }

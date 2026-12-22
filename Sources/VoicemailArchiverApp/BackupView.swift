@@ -98,7 +98,7 @@ private struct DestinationSection: View {
                 }
             } else {
                 HStack {
-                    Button("Back Up Now") { Task { await backup.backUp(destination.id, folder: model.folder) } }.buttonStyle(.borderedProminent)
+                    Button("Back Up Now") { Task { await backup.backUpAndVerify(destination.id, folder: model.folder) } }.buttonStyle(.borderedProminent)
                     Button("Verify") { Task { await backup.verify(destination.id) } }.disabled(contents?.snapshots.isEmpty ?? true).help("Reads the whole backup to prove it can be restored")
                     Spacer()
                     Button("Show in Finder") { if let f = contents?.folder { NSWorkspace.shared.activateFileViewerSelecting([f]) } }.disabled(contents?.folder == nil)

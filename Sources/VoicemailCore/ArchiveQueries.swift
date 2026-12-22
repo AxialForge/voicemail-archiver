@@ -18,6 +18,7 @@ public struct Voicemail: Identifiable, Equatable, Sendable {
     public let problem: String?
     /// The newest one.
     public let recording: Recording?
+    public let isFavorite: Bool
 }
 
 extension Archive {
@@ -30,6 +31,8 @@ extension Archive {
     public struct Status: Equatable, Sendable {
         public let archivedThrough: Int64?
         public let voicemails, withRecording, withTranscript, missingRecordings, goneButKept: Int
+        /// Voicemails whose recording is exactly the same as another one's. It is stored once.
+        public let identical: Int
         public let bytes: Int64
     }
 
@@ -40,13 +43,14 @@ extension Archive {
             recordings[$0.int(0)] = .init(sha256: $0.text(1) ?? "", size: $0.int(2), type: $0.text(3) ?? "")
         }
         return try db.rows("""
-            SELECT id, source_id, kind, caller, recipient, received_at, duration, transcript, transcript_data, mailbox, is_read, trashed_at, gone_at, problem
+            SELECT id, source_id, kind, caller, recipient, received_at, duration, transcript, transcript_data, mailbox, is_read, trashed_at, gone_at, problem,
+                   EXISTS (SELECT 1 FROM favorite f WHERE f.voicemail_id = voicemail.id)
             FROM voicemail ORDER BY received_at DESC, id DESC
             """) { r in
             let data = r.blob(8)
             return Voicemail(id: r.int(0), sourceID: r.text(1) ?? "", isVideo: r.text(2) == "video", caller: r.text(3), recipient: r.text(4), receivedAt: r.int(5), duration: r.double(6),
                              transcript: r.text(7), hasUnreadTranscript: r.isNull(7) && data != nil && !data!.isEmpty, parts: Transcript(data)?.parts ?? [],
-                             mailbox: Mailbox(rawValue: r.int(9)), isRead: r.int(10) != 0, trashedAt: r.optionalInt(11), goneAt: r.optionalInt(12), problem: r.text(13), recording: recordings[r.int(0)])
+                             mailbox: Mailbox(rawValue: r.int(9)), isRead: r.int(10) != 0, trashedAt: r.optionalInt(11), goneAt: r.optionalInt(12), problem: r.text(13), recording: recordings[r.int(0)], isFavorite: r.int(14) == 1)
         }
     }
 
@@ -62,7 +66,13 @@ extension Archive {
         return Status(archivedThrough: try db.first("SELECT started_at FROM run WHERE status = 'ok' ORDER BY id DESC LIMIT 1") { $0.int(0) },
                       voicemails: Int(all), withRecording: Int(with), withTranscript: Int(try db.integer("SELECT COUNT(*) FROM voicemail WHERE transcript IS NOT NULL")),
                       missingRecordings: Int(all - with), goneButKept: Int(try db.integer("SELECT COUNT(*) FROM voicemail WHERE gone_at IS NOT NULL")),
+                      identical: Int(try db.integer("SELECT COUNT(*) - COUNT(DISTINCT sha256) FROM recording")),
                       bytes: try db.integer("SELECT COALESCE(SUM(size), 0) FROM (SELECT DISTINCT sha256, size FROM recording)"))
+    }
+
+    public func setFavorite(_ on: Bool, _ id: Int64) throws {
+        if on { try db.run("INSERT OR IGNORE INTO favorite (voicemail_id, added_at) VALUES (?, ?)", .int(id), .int(nowMilliseconds())) }
+        else { try db.run("DELETE FROM favorite WHERE voicemail_id = ?", .int(id)) }
     }
 
     /// One phone number in any spelling, or an email address.

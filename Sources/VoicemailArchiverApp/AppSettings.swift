@@ -25,6 +25,13 @@ final class AppSettings {
     /// 0 means never.
     var reminderDays: Int { didSet { defaults.set(reminderDays, forKey: "reminderDays") } }
 
+    enum Arrangement: String, CaseIterable, Identifiable {
+        case date = "Date", person = "Person"
+        var id: Self { self }
+    }
+    /// How the lists are arranged.
+    var arrangement: Arrangement { didSet { defaults.set(arrangement.rawValue, forKey: "arrangement") } }
+
     var theme: Theme { didSet { defaults.set(theme.rawValue, forKey: "theme"); theme.apply() } }
 
     var schedule: CheckSchedule { CheckSchedule(interval: interval == .never ? nil : TimeInterval(interval.rawValue), isPaused: isPaused) }
@@ -35,6 +42,7 @@ final class AppSettings {
         self.defaults = defaults
         interval = (defaults.object(forKey: "checkInterval") as? Int).flatMap(Interval.init) ?? .quarterHour
         isPaused = defaults.bool(forKey: "checksPaused")
+        arrangement = defaults.string(forKey: "arrangement").flatMap(Arrangement.init) ?? .date
         theme = defaults.string(forKey: "theme").flatMap(Theme.init) ?? .system
         reminderDays = defaults.object(forKey: "reminderDays") as? Int ?? 3
     }

@@ -116,7 +116,7 @@ public final class BackupRunner {
         #if canImport(Darwin)
         // Network drives may report nothing. Then the copy itself will tell.
         guard let free = (try? parent.resourceValues(forKeys: [.volumeAvailableCapacityKey]))?.volumeAvailableCapacity, free > 0 else { return }
-        if Int64(free) < bytes + 50_000_000 { throw ArchiveError.noSpace(needed: bytes) }
+        if Int64(free) < bytes + 50_000_000 { throw ArchiveError.noSpace(needed: bytes + 50_000_000) }
         #endif
     }
 }

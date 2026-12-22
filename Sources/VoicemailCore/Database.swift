@@ -23,6 +23,8 @@ private let transient = unsafeBitCast(-1, to: sqlite3_destructor_type.self)
 /// A small wrapper over SQLite. Use one instance from one thread at a time.
 public final class Database {
     let handle: OpaquePointer
+    /// Once per process. If two threads open their first database at the same instant, SQLCipher can fail to start.
+    private static let started: Int32 = sqlite3_initialize()
 
     public enum Mode {
         case readOnly, readWrite
@@ -32,6 +34,7 @@ public final class Database {
 
     /// - Parameter key: 32 raw bytes for an encrypted database, nil for a plain one.
     public init(path: String, mode: Mode = .readWrite, key: Data? = nil) throws {
+        guard Self.started == SQLITE_OK else { throw DatabaseError(code: Self.started, message: "SQLite did not start") }
         var h: OpaquePointer?
         let flags = mode == .readWrite ? SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE : SQLITE_OPEN_READONLY
         let rc = sqlite3_open_v2(mode == .foreign ? Self.foreignAddress(path) : path, &h, flags | SQLITE_OPEN_FULLMUTEX | (mode == .foreign ? SQLITE_OPEN_URI : 0), nil)
