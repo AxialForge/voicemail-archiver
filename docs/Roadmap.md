@@ -1,6 +1,6 @@
 # Roadmap
 
-As of version 0.3.1 (beta), December 22, 2026. The order is by how much a problem would hurt, not by how interesting the work is. Nothing here has a promised date.
+As of version 0.4.0 (beta), December 22, 2026. The order is by how much a problem would hurt, not by how interesting the work is. Nothing here has a promised date.
 
 ## 1. Prove what is already built: before 1.0
 No new features until these are done. Each one is built and passes its tests on made-up data, but has had little or no real use.
@@ -16,16 +16,17 @@ No new features until these are done. Each one is built and passes its tests on 
 | Transcripts written by the Mac | Tried on real calls with noise and accents, and on FaceTime videos without words |
 | Light mode, VoiceOver, larger text | Every screen checked |
 
-## 2. Survive a macOS update: 0.4
+## 2. Survive a macOS update: 0.5
+Done in 0.4: an optional look for new versions, off by default.
+
 Apple does not document how it stores voicemail, so this is the likeliest thing to break.
 
-- **Tell people about a new version.** The app never goes online, so nobody learns of a fix. An optional look once a day, off by default, as Message Archiver has it. *Decision needed: it ends "no network connections", for those who turn it on.*
 - **A "what went wrong" report** for the unknown-layout message: table and column names only, never content, to copy into an issue.
 - **Try each new macOS beta** before people update.
 - **Try older versions.** Find out whether macOS 26, 15 and 14 keep voicemail in the same place. If they do not, raise the oldest supported version instead of letting the app open and find nothing.
 - **Try an Intel Mac**, or say plainly that it is not supported.
 
-## 3. Everyday use: 0.5
+## 3. Everyday use: 0.6
 - Say on a voicemail that its recording is identical to another one, and offer to show such pairs once.
 - Notes on a voicemail, and search in them.
 - Choose the language for transcripts, for one voicemail or for all.

@@ -38,7 +38,9 @@ Search looks at names, numbers and words in the open list. Switch between **By D
 **File > Export Everything** makes a folder with a web page, the recordings as M4A, and Apple's original files. You do not need this app to use it. It is not encrypted. **Save a Copy** does the same for one recording.
 
 ## New versions
-The app never goes online, so it cannot tell you about new versions. **Help > Look for a New Version** opens the download page in your browser.
+The app does not look for new versions unless you turn that on in Settings. Then it asks GitHub once a day and tells you on Home. It never downloads or installs anything by itself. **Help > Look for a New Version** opens the download page in your browser.
+
+It is worth turning on: a macOS update can change how voicemail is stored, and then only a new version helps.
 
 ## Backups
 Add a drive, network share or iCloud Drive under **Backup**. Backups run by themselves when the Mac is on power and the place can be reached.

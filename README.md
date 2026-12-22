@@ -41,7 +41,7 @@ The app is signed with a Developer ID and checked by Apple's notary service, so 
 App Store apps must run in Apple's sandbox, which keeps them away from voicemail. Reading it is the whole point of this app, so it is released here instead, free, with its source code public.
 
 ## Privacy
-No account, no analytics, no ads, and no network connections of its own. The archive is encrypted on disk. [What it reads and stores](docs/Privacy.md).
+No account, no analytics and no ads. The app makes no network connections of its own, unless you turn on the daily look for new versions. The archive is encrypted on disk. [What it reads and stores](docs/Privacy.md).
 
 ## Build it yourself
 ```bash

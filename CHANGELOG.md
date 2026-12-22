@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.0, beta
+- An optional daily look for new versions, off by default. Nothing is downloaded or installed by itself
+
 ## 0.3.1, beta
 First public release.
 

@@ -71,6 +71,7 @@ final class AppModel {
     let settings = AppSettings(defaults: LaunchOptions.current.defaults)
     let lock = ArchiveLock(options: LaunchOptions.current)
     let backup = BackupModel(options: LaunchOptions.current)
+    let updates = UpdateModel(options: LaunchOptions.current)
     var restore: RestoreModel? { didSet { if let restore { latestRestore = restore } } }
     /// Kept apart from the sheet: when the app quits, macOS closes the sheet before asking whether it may.
     @ObservationIgnored private(set) var latestRestore: RestoreModel?
@@ -388,6 +389,7 @@ final class AppModel {
         if settings.schedule.isDue(after: latest, now: Date()) { await check(trigger: trigger) }
         // After the check, so a backup has the latest.
         backup.runIfDue(folder: folder)
+        updates.lookIfDue()
     }
 
     func check(trigger: String = "manual") async {

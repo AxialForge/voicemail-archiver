@@ -1,6 +1,8 @@
 # Privacy
 
-**Nothing leaves your Mac unless you make a backup or an export yourself.** There is no account, no analytics and no server. The app makes no network connections of its own. Two items in the Help menu open a page in your browser.
+**Nothing leaves your Mac unless you make a backup or an export yourself.** There is no account, no analytics and no server. Two items in the Help menu open a page in your browser.
+
+**Network:** the app makes no connections of its own, with one exception that is off until you turn it on. **Look for new versions** asks GitHub once a day for the latest version number. GitHub sees your internet address and that the request comes from this app, as with any website. Nothing about you, your Mac or your archive is sent, and nothing is downloaded or installed.
 
 ## What it reads
 - **Voicemails** in the Mac's Phone app, with their recordings and transcripts, and FaceTime video messages, which macOS keeps in the same place. Read-only.

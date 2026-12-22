@@ -82,6 +82,18 @@ final class SafetyTests: StoreTestCase {
         XCTAssertEqual(try all().count(where: \.isFavorite), 0)
     }
 
+    func testNewVersions() {
+        func read(_ tag: String, url: String = "https://github.com/AxialForge/voicemail-archiver/releases/tag/v1", more: String = "", current: String = "0.9.0") -> String? {
+            NewVersion.read(Data(#"{"tag_name":"\#(tag)","html_url":"\#(url)"\#(more)}"#.utf8), current: current)?.version
+        }
+        XCTAssertEqual(read("v0.10.0"), "0.10.0", "ten is more than nine")
+        XCTAssertEqual(read("v1.0"), "1.0")
+        for tag in ["v0.9.0", "v0.9", "0.8.9", "v1.0-beta", "latest", "", "v1..2", "v99999999.0"] { XCTAssertNil(read(tag), tag) }
+        for url in ["https://evil.example/voicemail-archiver", "https://github.com/AxialForge/voicemail-archiver.evil/releases/", "https://github.com/AxialForge/message-archiver/releases/tag/v2"] { XCTAssertNil(read("v2.0", url: url)) }
+        XCTAssertNil(read("v2.0", more: #","prerelease":true"#))
+        XCTAssertNil(NewVersion.read(Data("<html>".utf8), current: "0.9.0"))
+    }
+
     func testAnArchiveFromVersion02() throws {
         try add("words"); try check()
         try archive.setFavorite(true, all()[0].id)
