@@ -19,12 +19,16 @@ class StoreTestCase: XCTestCase {
     }
     override func tearDownWithError() throws { (archive, store) = (nil, nil); try FileManager.default.removeItem(at: root) }
 
+    /// Every made-up sound is different. A random one repeats now and then, and the archive stores equal sounds once.
+    private var seed: UInt8 = 10
+    private func nextSeed() -> UInt8 { seed += 1; return seed }
+
     @discardableResult func check() throws -> RunSummary { try Importer(archive: archive, home: store.home.path).run() }
     func all() throws -> [Voicemail] { try archive.voicemails() }
     @discardableResult func add(_ text: String = "secret words", box: Int64 = 0, seconds: Double = 2, ago: Double = 0) throws -> UUID {
         let id = UUID()
         try store.add(id, from: maya, at: Date(timeIntervalSince1970: 1_790_000_000 - ago), seconds: seconds, words: MadeUpStore.words([(text, 0.5)]),
-                      sound: MadeUpStore.sound(seconds: seconds, seed: UInt8.random(in: 1...250)), mailbox: box)
+                      sound: MadeUpStore.sound(seconds: seconds, seed: nextSeed()), mailbox: box)
         return id
     }
     func bytes(_ v: Voicemail) throws -> Data {
@@ -284,6 +288,26 @@ final class BackupTests: StoreTestCase {
             XCTAssertEqual(try all(), before)
             XCTAssertEqual(try archive.verify(), [])
             XCTAssertEqual(try check(), RunSummary(), "it goes on where it left off")
+        }
+    }
+
+    /// Two voicemails share one stored recording. A restore must bring back both.
+    func testIdenticalRecordingsSurviveARestore() throws {
+        let sound = MadeUpStore.sound(seconds: 2, seed: 5)
+        for i in 0..<2 { try store.add(UUID(), from: maya, at: Date(timeIntervalSince1970: 1_790_000_000 + Double(i)), seconds: 2, words: nil, sound: sound) }
+        for i in 0..<3 { try add("other \(i)", ago: Double(i + 5)) }
+        try check()
+        let before = try all()
+        for style in [BackupSet.Style.files, .packs] {
+            let drive = root.appendingPathComponent("twins-" + style.rawValue), new = root.appendingPathComponent("back-" + style.rawValue)
+            try FileManager.default.createDirectory(at: drive, withIntermediateDirectories: true)
+            XCTAssertEqual(try BackupRunner(archive: archive, into: drive, style: style).run().copiedFiles, 4)
+            let set = try BackupSet(at: drive), restorer = try Restorer(set, key: key)
+            XCTAssertEqual(try restorer.verify(), [])
+            XCTAssertEqual(try restorer.restore(XCTUnwrap(set.snapshots().first), to: new).lostMedia, 0)
+            let back = try Archive.open(at: new, key: key)
+            XCTAssertEqual(try back.voicemails(), before)
+            for v in try back.voicemails() { XCTAssertNoThrow(try back.media.read(XCTUnwrap(v.recording).sha256) { _ in }) }
         }
     }
 
