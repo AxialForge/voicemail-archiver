@@ -46,12 +46,25 @@ public struct VoicemailFinder {
     let home: String
     public init(home: URL) { self.home = home.standardizedFileURL.path }
 
-    /// Full Disk Access is on if this file, which every Mac has, can be opened. Nothing is read from it.
-    public static func hasFullDiskAccess() -> Bool {
-        let file = open(NSHomeDirectory() + "/Library/Application Support/com.apple.TCC/TCC.db", O_RDONLY)
-        guard file >= 0 else { return false }
-        close(file)
-        return true
+    public enum DiskAccess { case on, off, unknown }
+
+    /// Files that only a program with Full Disk Access may open. Which of them exist differs per macOS version:
+    /// macOS 27 no longer has the one in the home folder.
+    static let protectedFiles = [
+        "/Library/Application Support/com.apple.TCC/TCC.db",
+        NSHomeDirectory() + "/Library/Application Support/com.apple.TCC/TCC.db",
+    ]
+
+    /// Opens and closes a protected file. Nothing is read from it.
+    /// A missing file proves nothing, so it must never count as "off".
+    public static func diskAccess(files: [String]? = nil) -> DiskAccess {
+        var refused = false
+        for path in files ?? protectedFiles {
+            let file = open(path, O_RDONLY)
+            if file >= 0 { close(file); return .on }
+            if errno == EPERM || errno == EACCES { refused = true }
+        }
+        return refused ? .off : .unknown
     }
 
     public func run(progress: (String) -> Void = { _ in }, stop: () -> Bool = { false }) -> FinderReport {

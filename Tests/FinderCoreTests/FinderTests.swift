@@ -139,6 +139,17 @@ final class FinderTests: XCTestCase {
         XCTAssertTrue(VoicemailFinder(home: home).run(stop: { true }).summary.contains("not complete"))
     }
 
+    /// macOS 27 dropped a file that the check relied on, and the app then always said "off".
+    func testAMissingFileDoesNotMeanAccessIsOff() throws {
+        let missing = home.path + "/missing", open = home.path + "/open", closed = home.path + "/closed"
+        try Data("x".utf8).write(to: URL(fileURLWithPath: open))
+        try Data("x".utf8).write(to: URL(fileURLWithPath: closed))
+        try FileManager.default.setAttributes([.posixPermissions: 0], ofItemAtPath: closed)
+        XCTAssertEqual(VoicemailFinder.diskAccess(files: [missing]), .unknown)
+        XCTAssertEqual(VoicemailFinder.diskAccess(files: [missing, closed]), .off)
+        XCTAssertEqual(VoicemailFinder.diskAccess(files: [missing, open]), .on)
+    }
+
     func testRedactor() {
         XCTAssertEqual(Redactor.folder("group.com.apple.FaceTime"), "group.com.apple.FaceTime")
         XCTAssertEqual(Redactor.folder("A-\(MadeUpHome.account)"), "A-<id>")

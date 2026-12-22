@@ -33,20 +33,20 @@ final class FinderModel {
         return URL(fileURLWithPath: all[i + 1])
     }()
     var answer = Answer.unsure
-    var allowed = false
+    var access = VoicemailFinder.DiskAccess.off
     var report: FinderReport?
     var place = ""
     var searching = false
     var message = ""
     private let stopper = Stopper()
 
-    func refresh() { allowed = testHome != nil || VoicemailFinder.hasFullDiskAccess() }
+    func refresh() { access = testHome != nil ? .on : VoicemailFinder.diskAccess() }
 
     var text: String { report?.text(answers: ["Voicemails in the Mac's Phone app: \(answer.rawValue)"]) ?? "" }
 
     func search() {
         refresh()
-        guard allowed, !searching else { return }
+        guard !searching else { return }
         searching = true; report = nil; message = ""
         stopper.set(false)
         let home = testHome ?? URL(fileURLWithPath: NSHomeDirectory()), stopper = stopper
@@ -94,11 +94,12 @@ struct FinderView: View {
                 }
             }
             Section("2. Full Disk Access") {
-                if model.allowed {
+                if model.access == .on {
                     Label(model.testHome == nil ? "Full Disk Access is on" : "Using a made-up home folder", systemImage: "checkmark.circle.fill")
                         .foregroundStyle(.green)
                 } else {
-                    Text("macOS keeps voicemail private. Turn on Voicemail Finder in the list, then choose Quit & Reopen if macOS asks. You can turn it off again afterwards.")
+                    Text("macOS keeps voicemail private. Turn on Voicemail Finder in the list, then quit and reopen this app. You can turn it off again afterwards.")
+                    if model.access == .unknown { Text("This app cannot tell whether it is on. You can search anyway.") }
                     Button("Open Full Disk Access Settings") {
                         NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles")!)
                     }
@@ -113,7 +114,10 @@ struct FinderView: View {
                         Button("Stop") { model.stop() }
                     }
                 } else {
-                    Button(model.report == nil ? "Look for Voicemail" : "Look Again") { model.search() }.disabled(!model.allowed)
+                    Button(model.report == nil ? "Look for Voicemail" : "Look Again") { model.search() }
+                }
+                if model.access == .off, !model.searching {
+                    Text("Full Disk Access seems to be off. You can still search, but most places will be closed.").foregroundStyle(.secondary)
                 }
                 if let report = model.report { Text(report.summary).textSelection(.enabled) }
             }
