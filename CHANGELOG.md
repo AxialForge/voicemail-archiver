@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.3, beta
+Fixes for backups and restores.
+
+- A restore stops if the backup drive disappears halfway. Before, it finished as if all was well, with the remaining recordings missing
+- A damaged recording in the archive no longer replaces the good copy in a backup
+- A damaged newest restore point no longer looks like a wrong recovery key, so older restore points can be used
+- A folder left behind by an interrupted restore no longer blocks the next one
+
 ## 0.4.2, beta
 - The archive's main file is complete after every check. Before, the newest data could stay in the file next to it, which mattered only to someone who copied `archive.db` alone by hand
 - When a check fails, Home offers what is most likely to help, and a report without private details

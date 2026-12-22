@@ -311,6 +311,71 @@ final class BackupTests: StoreTestCase {
         }
     }
 
+    /// Four voicemails, and a drive with a backup of them.
+    private func backedUp(_ style: BackupSet.Style, _ name: String, at date: Date = Date()) throws -> (drive: URL, set: BackupSet) {
+        let drive = root.appendingPathComponent(name + "-" + style.rawValue)
+        try FileManager.default.createDirectory(at: drive, withIntermediateDirectories: true)
+        return (drive, try BackupSet(at: backUp(to: drive, style, at: date).set))
+    }
+    @discardableResult private func backUp(to drive: URL, _ style: BackupSet.Style = .files, at date: Date) throws -> BackupRunner.Result {
+        let r = BackupRunner(archive: archive, into: drive, style: style)
+        (r.now, r.packSize) = (date, 1) // one recording in each pack
+        return try r.run()
+    }
+
+    /// Unplugging must stop a restore. It used to end as a success, with everything after that moment missing.
+    func testADriveThatDisappearsStopsTheRestore() throws {
+        for i in 0..<4 { try add("w\(i)", ago: Double(i)) }
+        try check()
+        for style in [BackupSet.Style.files, .packs] {
+            let (place, set) = try backedUp(style, "gone"), target = root.appendingPathComponent("half-" + style.rawValue), r = try Restorer(set, key: key)
+            r.progress = { done, _ in if done == 1 { try? FileManager.default.moveItem(at: place, to: place.appendingPathExtension("away")) } }
+            XCTAssertThrowsError(try r.restore(XCTUnwrap(set.snapshots().first), to: target)) { XCTAssertEqual($0 as? ArchiveError, .unreachable(set.folder.path)) }
+            XCTAssertFalse(FileManager.default.fileExists(atPath: target.path))
+            // Plugged in again, it works, also if something was left behind.
+            try FileManager.default.moveItem(at: place.appendingPathExtension("away"), to: place)
+            try FileManager.default.createDirectory(at: root.appendingPathComponent(target.lastPathComponent + " (unfinished)"), withIntermediateDirectories: true)
+            let back = try Restorer(set, key: key).restore(XCTUnwrap(set.snapshots().first), to: target)
+            XCTAssertEqual([back.voicemails, back.lostMedia], [4, 0])
+        }
+    }
+
+    func testADamagedArchiveNeverReplacesAGoodBackup() throws {
+        for i in 0..<4 { try add("w\(i)", ago: Double(i)) }
+        try check()
+        let (drive, set) = try backedUp(.files, "good", at: Date() - 60)
+        let mine = archive.media.url(for: try XCTUnwrap(all()[0].recording).sha256), theirs = set.file(named: mine.lastPathComponent), good = try Data(contentsOf: mine)
+        try good.prefix(500).write(to: mine)
+        var r = try backUp(to: drive, at: Date())
+        XCTAssertEqual([r.copiedFiles, r.snapshot.missingMedia], [0, 0])
+        XCTAssertEqual(try Restorer(set, key: key).verify(), [], "the backup still has the good one")
+        // Both are damaged: the backup says so.
+        try good.prefix(400).write(to: theirs)
+        r = try backUp(to: drive, at: Date() + 60)
+        XCTAssertEqual([r.copiedFiles, r.snapshot.missingMedia], [0, 1])
+        // The other way round, the archive's good copy still replaces the bad one.
+        try good.write(to: mine)
+        r = try backUp(to: drive, at: Date() + 120)
+        XCTAssertEqual([r.copiedFiles, r.snapshot.missingMedia], [1, 0])
+        XCTAssertEqual(try Restorer(set, key: key).verify(), [])
+    }
+
+    /// A damaged database cannot be told from a wrong key by opening it.
+    func testADamagedNewestRestorePointDoesNotBlameTheKey() throws {
+        for i in 0..<4 { try add("w\(i)", ago: Double(i)) }
+        try check()
+        let (drive, set) = try backedUp(.files, "damaged", at: Date() - 3 * 86_400)
+        try backUp(to: drive, at: Date())
+        let points = set.snapshots()
+        XCTAssertEqual(points.count, 2)
+        var bytes = try Data(contentsOf: set.database(of: points[0]))
+        bytes[100] ^= 1
+        try bytes.write(to: set.database(of: points[0]))
+        let back = try Restorer(set, key: key).restore(points[1], to: root.appendingPathComponent("older"))
+        XCTAssertEqual([back.voicemails, back.lostMedia], [4, 0])
+        XCTAssertThrowsError(try Restorer(set, key: MasterKey())) { XCTAssertEqual($0 as? ArchiveError, .wrongKey) }
+    }
+
     func testDamageIsFound() throws {
         for i in 0..<3 { try add("w\(i)", ago: Double(i)) }
         try check()
