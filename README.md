@@ -4,7 +4,7 @@
 
 Voicemail Archiver keeps a **permanent, encrypted copy of your voicemails**, so one you delete, or one that disappears, is still there when you need it. It reads them from your Mac's Phone app: the recording, the caller, the date, the length and the transcript. Everything stays on your Mac.
 
-**[Download the latest version](https://github.com/AxialForge/voicemail-archiver/releases/latest/download/VoicemailArchiver.dmg)** · [Guide](docs/Guide.md) · [Privacy](docs/Privacy.md) · [Releases](https://github.com/AxialForge/voicemail-archiver/releases)
+**[Download the latest version](https://github.com/AxialForge/voicemail-archiver/releases/latest/download/VoicemailArchiver.dmg)** · [Guide](docs/Guide.md) · [Privacy](docs/Privacy.md) · [Roadmap](docs/Roadmap.md) · [Releases](https://github.com/AxialForge/voicemail-archiver/releases)
 
 ![Voicemails](docs/images/voicemails.jpg)
 
