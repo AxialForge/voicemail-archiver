@@ -1,0 +1,16 @@
+.build/
+.swiftpm/
+build/
+.DS_Store
+# Private data never belongs in this repo. Tests make their own.
+*.db
+*.db-wal
+*.db-shm
+*.sqlitedb*
+*.storedata*
+*.amr
+*.m4a
+*.key
+Voicemail Finder Report*
+# Working papers
+HANDOVER.md
