@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voicemail Archiver privacy</title>
+<meta name="description" content="What Voicemail Archiver reads and stores, what it does not protect against, and what you accept by using it.">
+<link rel="icon" href="images/icon.png" type="image/png">
+<link rel="stylesheet" href="assets/site.css?v=1">
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <a class="brand" href="./"><img src="images/icon.png" alt="">Voicemail Archiver</a>
+    <nav aria-label="Site">
+      <a href="./#features" class="opt">Features</a>
+      <a href="./#install">Install</a>
+      <a href="guide.html">How to use</a>
+      <a href="privacy.html" aria-current="page">Privacy</a>
+      <a href="releases.html">Releases</a>
+      <a href="https://github.com/AxialForge/voicemail-archiver" class="opt">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero slim">
+  <div class="in">
+    <div>
+      <h1>Privacy</h1>
+      <p class="lede">Your voicemails stay on your Mac. AxialForge never sees them.</p>
+    </div>
+  </div>
+</section>
+
+<div class="band">
+  <div class="in doc">
+    <nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#acknowledge">What you accept by using it</a></li><li><a href="#network">Network use</a></li><li><a href="#what-it-reads">What it reads</a></li><li><a href="#what-it-stores">What it stores</a></li><li><a href="#what-it-does-not-protect-against">What it does not protect against</a></li><li><a href="#other-people">Other people</a></li><li><a href="#this-website">This website</a></li><li><a href="#questions">Questions and changes</a></li></ul></nav>
+    <div class="prose">
+    <div class="scroll"><table class="tbl">
+      <tbody>
+        <tr><td>Collected by AxialForge</td><td>Nothing</td></tr>
+        <tr><td>Account, analytics, ads</td><td>None</td></tr>
+        <tr><td>Network connections</td><td>No connections of its own</td></tr>
+        <tr><td>Archive and backups</td><td>Encrypted, in places you choose</td></tr>
+        <tr><td>Exports and saved copies</td><td>Not encrypted</td></tr>
+      </tbody>
+    </table></div>
+
+    <section id="acknowledge">
+<h2>What you accept by using it</h2>
+<p>By using Voicemail Archiver you acknowledge the following.</p>
+<dl class="ack">
+<div><dt>Your Mac, your account</dt><dd>You use it on a Mac and an account that are yours, or that you are allowed to archive. It is not for watching someone else's voicemails.</dd></div>
+<div><dt>Other people</dt><dd>Your archive holds the voices and words of people who called you. Laws on keeping, recording and sharing them differ by place. Following them is up to you, above all before you share an export.</dd></div>
+<div><dt>Full Disk Access</dt><dd>You give the app a permission that covers more than it needs, because macOS has no smaller one. This page says what it reads.</dd></div>
+<div><dt>The recovery key</dt><dd>You keep it safe, somewhere other than this Mac. AxialForge does not have it and cannot recover it. Anyone who has it and a copy of your archive can read everything.</dd></div>
+<div><dt>Exports are not encrypted</dt><dd>Anyone who can open an exported folder can read it. Where you put it is up to you.</dd></div>
+<div><dt>Deleting is your decision</dt><dd>The safe-to-delete check only judges what has reached this Mac. Erasing a voicemail in the Phone app usually erases it on your iPhone too. It cannot be put back.</dd></div>
+<div><dt>Beta, without warranty</dt><dd>It has been used on one Mac, with one person's real voicemails, so far. It is provided as is under the <a href="https://github.com/AxialForge/voicemail-archiver/blob/main/LICENSE">MIT License</a>, without warranty of any kind.</dd></div>
+</dl>
+    </section>
+
+    <section id="network">
+<h2>Network use</h2>
+<p>The app makes no network connections of its own. Two items in the Help menu open a page in your browser.</p>
+
+<p>If you put a backup on a network share or in iCloud Drive, macOS sends the encrypted files there.</p>
+    </section>
+
+    <section id="what-it-reads">
+<h2>What it reads</h2>
+<ul>
+<li><strong>Voicemails</strong> in the Mac's Phone app, with their recordings and transcripts, and FaceTime video messages, which macOS keeps in the same place. Read-only.</li>
+<li><strong>Contacts</strong>, if you allow it, to show names instead of numbers. Names are not stored in the archive. They are in an export if you make one.</li>
+</ul>
+<p>Full Disk Access would let the app read more than this. It does not, and the source code is here to check.</p>
+    </section>
+
+    <section id="what-it-stores">
+<h2>What it stores</h2>
+<ul>
+<li><strong>The archive</strong>, in the folder you chose: an encrypted database (SQLCipher) and encrypted recordings (AES-256-GCM). File names reveal nothing.</li>
+<li><strong>The key</strong>, in your login Keychain. The recovery key is the same key in readable form. Anyone who has it and a copy of your archive can open it.</li>
+<li><strong>Settings</strong>, such as how often to check and where backups go. They hold no voicemails or contacts.</li>
+<li><strong>Backups</strong>, where you put them, encrypted with the same key.</li>
+</ul>
+    </section>
+
+    <section id="what-it-does-not-protect-against">
+<h2>What it does not protect against</h2>
+<ul>
+<li>Someone who can use your unlocked Mac account. The lock covers the window, not your account.</li>
+<li>An <strong>export or saved copy</strong> is not encrypted. Anyone who can open it can read and hear it.</li>
+<li>The number of files, their sizes and dates can be seen without the key. A backup also shows how many voicemails it holds.</li>
+<li>The Phone app itself. This app does not change how Apple stores your voicemails. Turn on FileVault to protect them.</li>
+</ul>
+<p>Transcripts written on this Mac are made with Apple's speech model, on the device. Recordings are decoded in memory for playing and transcribing. Exporting or saving a copy writes a readable file, and saving one uses a private temporary folder for a moment. In rare cases Apple's database cannot be read in place. Then the app reads a private temporary copy and deletes it right after.</p>
+    </section>
+
+    <section id="other-people">
+<h2>Other people</h2>
+<p>Your archive holds the voices and words of people who called you. Think of them before you share an export, and follow the law where you live.</p>
+    </section>
+
+    <section id="this-website">
+<h2>This website</h2>
+<p>Plain HTML on GitHub Pages: no cookies, no trackers, no outside fonts. GitHub may keep standard server logs of visits and downloads.</p>
+    </section>
+
+    <section id="questions">
+<h2>Questions and changes</h2>
+<p>Ask in an <a href="https://github.com/AxialForge/voicemail-archiver/issues">issue on GitHub</a>. Issues are public, so leave out anything private. Changes to this page can be seen in its <a href="https://github.com/AxialForge/voicemail-archiver/commits/main/docs/privacy.html">history</a>.</p>
+<p class="small mute">This page describes version 0.3.1, December 2026. It is a plain-language description, not legal advice.</p>
+    </section>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="in">
+    <span>Voicemail Archiver · MIT License · © 2026 <a href="https://axialforge.github.io/">AxialForge</a></span>
+    <a href="guide.html">How to use</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="https://github.com/AxialForge/voicemail-archiver">Source code</a>
+    <a href="https://github.com/AxialForge/voicemail-archiver/issues">Report a problem</a>
+    <span class="r">This site uses no cookies, trackers or outside fonts.</span>
+    <span class="legal">Voicemail Archiver is not made by, or connected to, Apple. FaceTime, iCloud, iPhone and Touch ID are trademarks of Apple Inc.</span>
+  </div>
+</footer>
+
+</body>
+</html>
