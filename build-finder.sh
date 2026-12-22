@@ -9,6 +9,8 @@ APP="build/Voicemail Finder.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS"
 cp "$BIN/VoicemailFinder" "$APP/Contents/MacOS/VoicemailFinder"
+# The debug symbols name every source file with its full path, which has the builder's user name in it.
+strip -S "$APP/Contents/MacOS/VoicemailFinder"
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">

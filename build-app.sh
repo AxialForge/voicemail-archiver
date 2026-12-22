@@ -16,6 +16,8 @@ pgrep -f "$PWD/$APP/Contents/MacOS" >/dev/null && { echo "$NAME is running from 
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN/VoicemailArchiverApp" "$APP/Contents/MacOS/VoicemailArchiver"
+# The debug symbols name every source file with its full path, which has the builder's user name in it.
+strip -S "$APP/Contents/MacOS/VoicemailArchiver"
 cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 # The licenses of everything inside. The app shows this file from its Help menu.
 { echo "Voicemail Archiver\n"; cat LICENSE; echo "\n\nSQLCipher\n"; cat Sources/CSQLCipher/LICENSE.md } > "$APP/Contents/Resources/Licenses.txt"
@@ -28,8 +30,8 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>CFBundleExecutable</key><string>VoicemailArchiver</string>
   <key>CFBundleIconFile</key><string>AppIcon</string>
   <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleShortVersionString</key><string>0.4.0</string>
-  <key>CFBundleVersion</key><string>6</string>
+  <key>CFBundleShortVersionString</key><string>0.4.1</string>
+  <key>CFBundleVersion</key><string>7</string>
   <key>LSUIElement</key><true/>
   <key>NSHumanReadableCopyright</key><string>© 2026 AxialForge</string>
   <key>LSMinimumSystemVersion</key><string>14.4</string>

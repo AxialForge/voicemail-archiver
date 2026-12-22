@@ -13,6 +13,9 @@ UNIVERSAL=1 ./build-app.sh
 lipo -archs "$APP/Contents/MacOS/VoicemailArchiver" | grep -q "x86_64" || { echo "The app is not universal."; exit 1; }
 codesign -d --entitlements - "$APP" 2>/dev/null | grep -q get-task-allow && { echo "This is a debug build."; exit 1; }
 
+# Raw bytes, because `strings` skips parts of a program file.
+LC_ALL=C grep -rqaE "/Users/|$(id -un)" "$APP/Contents/MacOS" "$APP/Contents/Resources" "$APP/Contents/Info.plist" && { echo "The app contains a path or user name from this Mac."; exit 1; }
+
 rm -rf "$OUT" build/dmg; mkdir -p "$OUT" build/dmg
 ditto "$APP" "build/dmg/Voicemail Archiver.app"; ln -s /Applications build/dmg/Applications
 hdiutil create -volname "Voicemail Archiver" -srcfolder build/dmg -ov -format UDZO "$DMG" >/dev/null

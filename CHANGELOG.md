@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.1, beta
+- Build details that the app does not need are no longer in the download. Nothing else changed
+
 ## 0.4.0, beta
 - An optional daily look for new versions, off by default. Nothing is downloaded or installed by itself
 
