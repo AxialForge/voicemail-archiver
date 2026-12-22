@@ -18,7 +18,7 @@ final class UpdateModel {
 
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private let options: LaunchOptions
-    static let current = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0"
+    nonisolated static let current = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0"
 
     init(options: LaunchOptions) {
         self.options = options

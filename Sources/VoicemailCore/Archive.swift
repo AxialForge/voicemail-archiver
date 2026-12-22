@@ -69,6 +69,14 @@ public final class Archive {
         // Later formats: add `if version < 4 { ... }`. Never edit an older step: real archives use them.
     }
 
+    /// Moves everything from "archive.db-wal" into "archive.db", so that the main file alone is complete.
+    /// SQLite does this by itself only after thousands of changes. If someone is reading right now, the next time will do.
+    public func settle() {
+        try? db.execute("PRAGMA busy_timeout = 300")
+        _ = try? db.rows("PRAGMA wal_checkpoint(TRUNCATE)") { $0.int(0) }
+        try? db.execute("PRAGMA busy_timeout = 10000")
+    }
+
     /// One writer at a time, across processes. Released when dropped, or when the process dies.
     func lock() throws -> AnyObject {
         final class Lock { let fd: Int32; init(_ fd: Int32) { self.fd = fd }; deinit { close(fd) } }

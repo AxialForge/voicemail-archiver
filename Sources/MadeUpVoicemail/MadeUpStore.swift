@@ -103,12 +103,16 @@ public final class MadeUpStore {
                           sound: sound(seconds: length, seed: UInt8(i + 1)), mailbox: r.box, isRead: r.read, copyInAssets: i % 2 == 0)
         }
         if let movie { try store.add(UUID(), from: "maya@example.com", at: now.addingTimeInterval(-3 * day), seconds: 4, words: words([("Look at this view!", 0.5)]), sound: movie, video: true) }
+        // The same recording twice, as Apple sometimes keeps it.
+        for (ago, box) in [(4.0, Int64(0)), (4.001, 2)] {
+            try store.add(UUID(), from: "+12165550134", at: now.addingTimeInterval(-ago * day), seconds: 5, words: words([("This is the garden center at Willow Creek, your order has arrived.", 0)]), sound: sound(seconds: 5, seed: 77), mailbox: box)
+        }
         // Real words, but no transcript.
         if let spoken { try store.add(UUID(), from: "+12165550166", at: now.addingTimeInterval(-0.5 * day), seconds: 9, words: nil, sound: spoken) }
         // One that has not come down from iCloud.
         let late = try store.add(UUID(), from: "+12165550123", at: now.addingTimeInterval(-1.5 * day), seconds: 9, words: words([("Hey, call the shop when you can.", 0)]), sound: sound(seconds: 9))
         try FileManager.default.removeItem(at: store.fileURL(late))
-        let people = ["+12165550142": "Maya Chen", "maya@example.com": "Maya Chen", "+13125550177": "Lakeside Dental Inc.", "+14405550188": "Grandpa Joe"]
+        let people = ["+12165550142": "Maya Chen", "maya@example.com": "Maya Chen", "+13125550177": "Lakeside Dental Inc.", "+14405550188": "Grandpa Joe", "+12165550134": "Willow Creek Garden Center and Nursery"]
         try JSONEncoder().encode(people).write(to: home.appendingPathComponent("contacts.json"))
     }
 }

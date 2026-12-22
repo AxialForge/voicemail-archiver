@@ -58,6 +58,7 @@ public final class TranscriptWriter {
             try archive.save(result, for: id, sha256: sha)
             done += 1
         }
+        if done > 0 { archive.settle() }
         return done
     }
 }

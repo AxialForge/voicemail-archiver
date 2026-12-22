@@ -64,6 +64,11 @@ final class AppModel {
     private(set) var names = NameBook()
     private(set) var isChecking = false
     private(set) var checkProblem: String?
+    @ObservationIgnored private var checkError: Error?
+    /// What is most likely to help after a failed check.
+    var checkHelp: ProblemReport.Help { checkProblem == nil ? .none : checkError.map(ProblemReport.help(for:)) ?? .none }
+    /// Shown before it is copied, so that people see what they share.
+    var problemReport: Loaded<String>?
     var actionProblem: String?
     private(set) var exporting: ExportState?
     private(set) var folder = LaunchOptions.current.archiveFolder
@@ -138,7 +143,7 @@ final class AppModel {
         lastSelection = selection
         selection = nil
         library = Library()
-        (query, actionProblem) = ("", nil)
+        (query, actionProblem, problemReport) = ("", nil, nil)
         if restore?.isUnderWay != true { restore = nil } // one that has finished still has to be decided on
         names = NameBook()
         hasNames = false
@@ -309,6 +314,12 @@ final class AppModel {
         await refresh()
     }
 
+    /// Other voicemails with exactly the same recording.
+    func twins(of v: Voicemail) -> [Voicemail] {
+        guard let sha = v.recording?.sha256 else { return [] }
+        return voicemails.filter { $0.id != v.id && $0.recording?.sha256 == sha }
+    }
+
     // MARK: Safe to delete
 
     /// The state of checks and backups can change at any moment, so the answer is worked out fresh.
@@ -408,18 +419,26 @@ final class AppModel {
             }.value
             lastAttempt = .init(startedAt: startedAt, succeeded: true)
             hasNews = summary.newVoicemails + summary.changed + summary.newRecordings > 0
-            checkProblem = nil
+            (checkError, checkProblem) = (nil, nil)
         } catch ArchiveError.alreadyRunning {
             lastAttempt = .init(startedAt: startedAt, succeeded: false)
         } catch {
             lastAttempt = .init(startedAt: startedAt, succeeded: false)
-            checkProblem = "\(error)"
+            (checkError, checkProblem) = (error, "\(error)")
         }
         await refreshStatus()
         if lastAttempt?.succeeded == true { await bookReminder() }
         if isWindowOpen, hasNews || trigger == "manual" { await refresh() }
         // On its own, so that a slow one never holds up the next check.
         if lastAttempt?.succeeded == true { Task { await writeTranscripts() } }
+    }
+
+    func makeProblemReport() async {
+        guard let error = checkError else { return }
+        let home = options.sourceHome, isReal = options.usesRealData
+        problemReport = Loaded(value: await Task.detached {
+            ProblemReport.text(for: error, home: home, mayRead: !isReal || VoicemailSource.hasFullDiskAccess(), app: UpdateModel.current)
+        }.value)
     }
 
     // MARK: Missing transcripts

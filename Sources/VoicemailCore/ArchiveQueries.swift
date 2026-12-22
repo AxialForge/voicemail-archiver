@@ -85,6 +85,7 @@ extension Archive {
     public func setFavorite(_ on: Bool, _ id: Int64) throws {
         if on { try db.run("INSERT OR IGNORE INTO favorite (voicemail_id, added_at) VALUES (?, ?)", .int(id), .int(nowMilliseconds())) }
         else { try db.run("DELETE FROM favorite WHERE voicemail_id = ?", .int(id)) }
+        settle()
     }
 
     /// One phone number in any spelling, or an email address.

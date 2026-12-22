@@ -47,6 +47,7 @@ struct MainView: View {
                 Button("Lock", systemImage: "lock") { model.lock.lockNow() }.help("Lock the archive")
             }
         }
+        .sheet(item: $model.problemReport) { ProblemReportView(text: $0.value) }
         .alert("That did not work", isPresented: $model.actionProblem.isPresent) {} message: { Text(model.actionProblem ?? "") }
         .sheet(isPresented: Binding(get: { model.exporting != nil }, set: { if !$0 { model.closeExport() } })) { ExportView() }
     }
@@ -109,6 +110,33 @@ struct NextCheckText: View {
             let text = model.nextCheckText(now: context.date)
             Text(prefix.isEmpty ? text.prefix(1).uppercased() + text.dropFirst() : prefix + text)
         }
+    }
+}
+
+private struct ProblemReportView: View {
+    let text: String
+    @Environment(\.dismiss) private var dismiss
+    @State private var isCopied = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text("Report for the developer").font(.title2.bold())
+            Text("It names versions and how Apple stores voicemail on this Mac. Nothing in it is about you or your voicemails. Read it, then paste it into an issue on GitHub. Issues are public.")
+                .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            ScrollView { Text(text).font(.caption.monospaced()).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading).padding(10) }
+                .frame(height: 240).background(.quaternary.opacity(0.5), in: .rect(cornerRadius: 8))
+            HStack {
+                Link("Open Issues", destination: URL(string: "https://github.com/AxialForge/voicemail-archiver/issues")!)
+                Spacer()
+                Button("Close") { dismiss() }
+                Button(isCopied ? "Copied" : "Copy Report") {
+                    NSPasteboard.general.clearContents()
+                    isCopied = NSPasteboard.general.setString(text, forType: .string)
+                }
+                .buttonStyle(.borderedProminent)
+            }
+        }
+        .padding(20).frame(width: 560)
     }
 }
 

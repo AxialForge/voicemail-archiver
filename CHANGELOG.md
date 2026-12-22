@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.2, beta
+- The archive's main file is complete after every check. Before, the newest data could stay in the file next to it, which mattered only to someone who copied `archive.db` alone by hand
+- When a check fails, Home offers what is most likely to help, and a report without private details
+- Voicemails with exactly the same recording are marked, and lead to each other
+- Long names and numbers stay on one line
+
 ## 0.4.1, beta
 - Build details that the app does not need are no longer in the download. Nothing else changed
 

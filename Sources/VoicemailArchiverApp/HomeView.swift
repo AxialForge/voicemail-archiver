@@ -27,7 +27,19 @@ private struct HomeSummary: View {
                 .foregroundStyle(model.needsAttention ? .orange : .green).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(model.status?.archivedThrough.map { "Archived through \(Format.moment($0))" } ?? "Not archived yet").font(.title2.bold())
-                if let problem = model.checkProblem { Text(problem).foregroundStyle(Palette.warningText).textSelection(.enabled) } else {
+                if let problem = model.checkProblem {
+                    Text(problem).foregroundStyle(Palette.warningText).textSelection(.enabled).fixedSize(horizontal: false, vertical: true)
+                    HStack {
+                        switch model.checkHelp {
+                        case .fullDiskAccess: Link("Open System Settings", destination: URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles")!).buttonStyle(.bordered)
+                        case .newVersion:
+                            Link("Look for a New Version", destination: URL(string: "https://github.com/AxialForge/voicemail-archiver/releases/latest")!).buttonStyle(.bordered)
+                            Button("Make a Report…") { Task { await model.makeProblemReport() } }
+                        case .none: Button("Make a Report…") { Task { await model.makeProblemReport() } }
+                        }
+                    }
+                    .padding(.top, 4)
+                } else {
                     NextCheckText(prefix: "Next check ").foregroundStyle(.secondary)
                 }
             }

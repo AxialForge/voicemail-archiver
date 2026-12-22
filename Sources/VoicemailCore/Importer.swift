@@ -35,6 +35,7 @@ public final class Importer {
             try checkpoint("voicemails saved")
             try saveRecordings(items, &summary)
             try record("ok")
+            archive.settle()
             return summary
         } catch {
             summary.notes.append("\(error)")

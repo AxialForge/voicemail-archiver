@@ -60,7 +60,7 @@ Only one Mac should write to an archive.
 | --- | --- |
 | "Cannot read … Turn on Full Disk Access" | Turn it on in System Settings > Privacy & Security, then quit and reopen the app. If it is already on, turn it off and on again. |
 | "No voicemail was found on this Mac" | See step 1 of Setting up. |
-| "a layout this version does not know" | A macOS update changed how voicemail is stored. Your archive was not touched. Look for a new version, or [report it](https://github.com/AxialForge/voicemail-archiver/issues). |
+| "a layout this version does not know" | A macOS update changed how voicemail is stored. Your archive was not touched. Look for a new version with the button on Home. If there is none, **Make a Report** and [paste it into an issue](https://github.com/AxialForge/voicemail-archiver/issues). |
 | "This archive's key was not found" | Enter your recovery key. |
 | Numbers instead of names | Allow Contacts in System Settings > Privacy & Security. |
 

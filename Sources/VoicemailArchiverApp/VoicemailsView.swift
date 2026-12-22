@@ -42,7 +42,7 @@ struct VoicemailsView: View {
 
     /// The tag comes last, or clicks do nothing.
     private func row(_ v: Voicemail) -> some View {
-        VoicemailRow(voicemail: v, name: model.caller(v), showsBox: scope == .all || scope == .favorites).contextMenu { VoicemailMenu(voicemail: v) }.tag(v.id)
+        VoicemailRow(voicemail: v, name: model.caller(v), showsBox: scope == .all || scope == .favorites, hasTwin: !model.twins(of: v).isEmpty).contextMenu { VoicemailMenu(voicemail: v) }.tag(v.id)
     }
 
     @ViewBuilder private var empty: some View {
@@ -55,7 +55,7 @@ struct VoicemailsView: View {
 
 struct VoicemailRow: View {
     let voicemail: Voicemail, name: String
-    var showsBox = false
+    var showsBox = false, hasTwin = false
 
     var body: some View {
         HStack(alignment: .top, spacing: 10) {
@@ -75,6 +75,7 @@ struct VoicemailRow: View {
                     if showsBox, voicemail.mailbox == .deleted { Badge("Deleted", .plain) }
                     if voicemail.goneAt != nil { Badge("Only here", .good).help("No longer in the Phone app. Kept in this archive.") }
                     if voicemail.recording == nil { Badge("No recording yet", .warning) }
+                    if hasTwin { Badge("Identical", .plain).help("Another voicemail has exactly the same recording") }
                 }
                 .font(.caption).foregroundStyle(.secondary)
             }
@@ -106,25 +107,44 @@ private struct VoicemailDetail: View {
     let voicemail: Voicemail
     @Environment(AppModel.self) private var model
 
+    /// Names stay on one line. In a narrow window the button gives way first, then the name gets smaller.
+    private func header(_ name: String, isRoomy: Bool) -> some View {
+        let v = voicemail
+        return HStack(spacing: 14) {
+            Avatar(name: name, isGroup: false, category: v.mailbox == .spam ? "spam" : "", size: 52)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(name).font(.title2.bold()).lineLimit(1).minimumScaleFactor(isRoomy ? 1 : 0.7).textSelection(.enabled).help(name)
+                if let number = v.caller, Format.phone(number) != name { Text(Format.phone(number)).foregroundStyle(.secondary).lineLimit(1).textSelection(.enabled) }
+            }
+            .fixedSize(horizontal: isRoomy, vertical: false)
+            Spacer(minLength: 0)
+            Button(v.isFavorite ? "Remove from Favorites" : "Add to Favorites", systemImage: v.isFavorite ? "star.fill" : "star") { Task { await model.setFavorite(!v.isFavorite, v) } }
+                .labelStyle(.iconOnly).buttonStyle(.borderless).font(.title3).foregroundStyle(v.isFavorite ? AnyShapeStyle(.yellow) : AnyShapeStyle(.secondary)).help(v.isFavorite ? "Remove from Favorites" : "Add to Favorites")
+            let save = Button("Save a Copy…", systemImage: "square.and.arrow.down") { model.saveCopy(of: v) }.disabled(v.recording == nil).help("Save a copy of the recording")
+            if isRoomy { save.fixedSize() } else { save.labelStyle(.iconOnly) }
+        }
+    }
+
     var body: some View {
         let v = voicemail, name = model.caller(v)
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                HStack(spacing: 14) {
-                    Avatar(name: name, isGroup: false, category: v.mailbox == .spam ? "spam" : "", size: 52)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(name).font(.title2.bold()).textSelection(.enabled)
-                        if let number = v.caller, Format.phone(number) != name { Text(Format.phone(number)).foregroundStyle(.secondary).textSelection(.enabled) }
-                    }
-                    Spacer()
-                    Button(v.isFavorite ? "Remove from Favorites" : "Add to Favorites", systemImage: v.isFavorite ? "star.fill" : "star") { Task { await model.setFavorite(!v.isFavorite, v) } }
-                        .labelStyle(.iconOnly).buttonStyle(.borderless).font(.title3).foregroundStyle(v.isFavorite ? AnyShapeStyle(.yellow) : AnyShapeStyle(.secondary)).help(v.isFavorite ? "Remove from Favorites" : "Add to Favorites")
-                    Button("Save a Copy…", systemImage: "square.and.arrow.down") { model.saveCopy(of: v) }.disabled(v.recording == nil)
+                ViewThatFits(in: .horizontal) {
+                    header(name, isRoomy: true)
+                    header(name, isRoomy: false)
                 }
                 if v.recording != nil { PlayerView(voicemail: v) } else {
                     Label("The recording is \(v.problem ?? "not here yet"). Play it once in the Phone app. Every check tries again.", systemImage: "icloud.and.arrow.down").foregroundStyle(Palette.warningText)
                 }
                 TranscriptView(voicemail: v)
+                ForEach(model.twins(of: v)) { twin in
+                    HStack {
+                        Label("The same recording is also in the voicemail of \(Format.moment(twin.receivedAt))\(twin.mailbox == .deleted ? ", in Deleted" : ""). It is stored once.", systemImage: "equal.square")
+                            .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                        Spacer()
+                        Button("Show") { model.show(twin) }
+                    }
+                }
                 Divider()
                 SafetyDetails(voicemail: v)
                 Divider()
