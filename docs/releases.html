@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voicemail Archiver releases</title>
+<meta name="description" content="Every version of Voicemail Archiver, what changed, and checksums.">
+<meta property="og:title" content="Voicemail Archiver releases">
+<meta property="og:description" content="Every version of Voicemail Archiver, what changed, and checksums.">
+<meta property="og:image" content="https://axialforge.github.io/voicemail-archiver/images/voicemails.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="images/favicon-64.png" type="image/png">
+<link rel="stylesheet" href="assets/site.css?v=1">
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <a class="brand" href="./"><img src="images/icon.png" alt="">Voicemail Archiver</a>
+    <nav aria-label="Site">
+      <a href="./#try">Try it</a>
+      <a href="./#features">Features</a>
+      <a href="./#how" class="opt">How it works</a>
+      <a href="./#install">Install</a>
+      <a href="guide.html">Guide</a>
+      <a href="privacy.html" class="opt">Privacy</a>
+      <a href="releases.html" aria-current="page">Releases</a>
+      <a href="https://github.com/AxialForge/voicemail-archiver" class="opt">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<div class="band"><div class="in">
+<h1>Releases</h1>
+<p class="lede">Every published version of Voicemail Archiver, what changed in it, and how to check your download.</p>
+<div class="cta"><a class="btn pri" href="https://github.com/AxialForge/voicemail-archiver/releases/latest/download/VoicemailArchiver.dmg">Download 0.4.2 beta</a><a class="btn line" href="https://github.com/AxialForge/voicemail-archiver/releases">All files on GitHub</a></div>
+<article class="rel" id="v0.4.2"><header><h2>0.4.2</h2><span class="pill">Latest</span><span class="mute small">December 22, 2026, macOS 14.4 or later</span></header>
+<ul><li>The archive's main file is complete after every check. Before, the newest data could stay in the file next to it, which mattered only to someone who copied <code>archive.db</code> alone by hand</li><li>When a check fails, Home offers what is most likely to help, and a report without private details</li><li>Voicemails with exactly the same recording are marked, and lead to each other</li><li>Long names and numbers stay on one line</li></ul>
+<p><a href="https://github.com/AxialForge/voicemail-archiver/releases/download/v0.4.2/VoicemailArchiver-0.4.2.dmg">VoicemailArchiver-0.4.2.dmg</a> and <a href="https://github.com/AxialForge/voicemail-archiver/releases/download/v0.4.2/SHA256SUMS.txt">SHA256SUMS.txt</a></p>
+<p class="sum mute">SHA-256: <code>28f106986ca508993003465debae5cf94eec11132b0a217e9a2d7a3e8679ca0c</code></p></article>
+<article class="rel" id="v0.4.1"><header><h2>0.4.1</h2><span class="pill old">Older</span><span class="mute small">December 22, 2026, macOS 14.4 or later</span></header>
+<ul><li>Build details that the app does not need are no longer in the download. Nothing else changed</li></ul>
+<p><a href="https://github.com/AxialForge/voicemail-archiver/releases/download/v0.4.1/VoicemailArchiver-0.4.1.dmg">VoicemailArchiver-0.4.1.dmg</a> and <a href="https://github.com/AxialForge/voicemail-archiver/releases/download/v0.4.1/SHA256SUMS.txt">SHA256SUMS.txt</a></p>
+<p class="sum mute">SHA-256: <code>f1cbb40b8d5e95af905aec52480745acb59f8c44f1ed2a113649329ef0d2cd29</code></p></article>
+<article class="rel" id="v0.4.0"><header><h2>0.4.0</h2><span class="pill old">Older</span><span class="mute small">December 22, 2026</span></header>
+<ul><li>An optional daily look for new versions, off by default. Nothing is downloaded or installed by itself</li></ul>
+<p class="mute">This version is no longer offered as a download. Use the latest one.</p></article>
+<article class="rel" id="v0.3.1"><header><h2>0.3.1</h2><span class="pill old">Older</span><span class="mute small">December 22, 2026</span></header>
+<p>First public release.</p>
+<ul><li>Archives voicemails from the Mac's Phone app, encrypted, from the menu bar: recording, caller, date, length, transcript, and whether it was spam or deleted</li><li>Plays them with sentences that light up, and FaceTime video messages too</li><li>Writes missing transcripts on the Mac</li><li>Says when a voicemail, or the whole Deleted list, is safe to delete</li><li>Favorites, and lists by date or by person</li><li>Export to a web page, and copies as M4A</li><li>Encrypted backups to a drive, network share or iCloud Drive, each read back after it is made, and restore with the recovery key</li><li>Touch ID lock</li></ul>
+<p>Versions 0.1 to 0.3.0 were never published.</p>
+<p class="mute">This version is no longer offered as a download. Use the latest one.</p></article>
+<h2 style="margin-top:40px">Check your download</h2><p>In Terminal, run this and compare the result with the SHA-256 above:</p><pre><code>shasum -a 256 ~/Downloads/VoicemailArchiver.dmg</code></pre><h2>Update</h2><p>Quit the app from its menu bar icon, open the new download, and drag the app to Applications. Your archive stays as it is.</p>
+</div></div>
+
+</main>
+
+<footer>
+  <div class="in">
+    <span>Voicemail Archiver, MIT licence, © 2026 AxialForge</span>
+    <a href="https://axialforge.github.io/">All AxialForge apps</a>
+    <a href="releases.html">Releases</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="https://github.com/AxialForge/voicemail-archiver">Source code</a>
+    <a href="https://github.com/AxialForge/voicemail-archiver/issues">Report a problem</a>
+    <span>Not made by, or connected to, Apple. FaceTime, iCloud, iPhone and Touch ID are trademarks of Apple Inc.</span>
+    <span>This site uses no cookies, trackers or outside fonts.</span>
+  </div>
+</footer>
+</body>
+</html>

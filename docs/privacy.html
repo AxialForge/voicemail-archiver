@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voicemail Archiver privacy</title>
+<meta name="description" content="What Voicemail Archiver reads, stores and encrypts.">
+<meta property="og:title" content="Voicemail Archiver privacy">
+<meta property="og:description" content="What Voicemail Archiver reads, stores and encrypts.">
+<meta property="og:image" content="https://axialforge.github.io/voicemail-archiver/images/voicemails.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="images/favicon-64.png" type="image/png">
+<link rel="stylesheet" href="assets/site.css?v=1">
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <a class="brand" href="./"><img src="images/icon.png" alt="">Voicemail Archiver</a>
+    <nav aria-label="Site">
+      <a href="./#try">Try it</a>
+      <a href="./#features">Features</a>
+      <a href="./#how" class="opt">How it works</a>
+      <a href="./#install">Install</a>
+      <a href="guide.html">Guide</a>
+      <a href="privacy.html" class="opt" aria-current="page">Privacy</a>
+      <a href="releases.html">Releases</a>
+      <a href="https://github.com/AxialForge/voicemail-archiver" class="opt">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<div class="band"><div class="in">
+<h1>Privacy</h1>
+<div class="doc"><nav class="toc" aria-label="On this page"><a href="#what-it-reads">What it reads</a><a href="#what-it-stores">What it stores</a><a href="#what-it-does-not-protect-against">What it does not protect against</a><a href="#removing-it">Removing it</a><a href="#other-people">Other people</a></nav>
+<article>
+
+<p><strong>Nothing leaves your Mac unless you make a backup or an export yourself.</strong> There is no account, no analytics and no server. Two items in the Help menu open a page in your browser.</p>
+<p><strong>Network:</strong> the app makes no connections of its own, with one exception that is off until you turn it on. <strong>Look for new versions</strong> asks GitHub once a day for the latest version number. GitHub sees your internet address and that the request comes from this app, as with any website. Nothing about you, your Mac or your archive is sent, and nothing is downloaded or installed.</p>
+<h2 id="what-it-reads">What it reads</h2>
+<ul><li><strong>Voicemails</strong> in the Mac's Phone app, with their recordings and transcripts, and FaceTime video messages, which macOS keeps in the same place. Read-only.</li><li><strong>Contacts</strong>, if you allow it, to show names instead of numbers. Names are not stored in the archive. They are in an export if you make one.</li></ul>
+<p>Full Disk Access would let the app read more than this. It does not, and the source code is here to check.</p>
+<h2 id="what-it-stores">What it stores</h2>
+<ul><li><strong>The archive</strong>, in the folder you chose: an encrypted database (SQLCipher) and encrypted recordings (AES-256-GCM). File names reveal nothing.</li><li><strong>The key</strong>, in your login Keychain. The recovery key is the same key in readable form. Anyone who has it and a copy of your archive can open it.</li><li><strong>Settings</strong>, such as how often to check and where backups go. They hold no voicemails or contacts.</li><li><strong>Backups</strong>, where you put them, encrypted with the same key.</li></ul>
+<h2 id="what-it-does-not-protect-against">What it does not protect against</h2>
+<ul><li>Someone who can use your unlocked Mac account. The lock covers the window, not your account.</li><li>An <strong>export or saved copy</strong> is not encrypted. Anyone who can open it can read and hear it.</li><li>The number of files, their sizes and dates can be seen without the key. A backup also shows how many voicemails it holds.</li><li>The Phone app itself. This app does not change how Apple stores your voicemails. Turn on FileVault to protect them.</li></ul>
+<p>Transcripts written on this Mac are made with Apple's speech model, on the device. Recordings are decoded in memory for playing and transcribing. Exporting or saving a copy writes a readable file, and saving one uses a private temporary folder for a moment. In rare cases Apple's database cannot be read in place. Then the app reads a private temporary copy and deletes it right after.</p>
+<h2 id="removing-it">Removing it</h2>
+<p>Turn off <strong>Start at login</strong> in Settings, quit the app, and move it to the Trash. The archive folder stays until you delete it. The key stays in your Keychain, as "Voicemail Archiver key".</p>
+<h2 id="other-people">Other people</h2>
+<p>Your archive holds the voices and words of people who called you. Think of them before you share an export, and follow the law where you live.</p>
+</article></div>
+</div></div>
+
+</main>
+
+<footer>
+  <div class="in">
+    <span>Voicemail Archiver, MIT licence, © 2026 AxialForge</span>
+    <a href="https://axialforge.github.io/">All AxialForge apps</a>
+    <a href="releases.html">Releases</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="https://github.com/AxialForge/voicemail-archiver">Source code</a>
+    <a href="https://github.com/AxialForge/voicemail-archiver/issues">Report a problem</a>
+    <span>Not made by, or connected to, Apple. FaceTime, iCloud, iPhone and Touch ID are trademarks of Apple Inc.</span>
+    <span>This site uses no cookies, trackers or outside fonts.</span>
+  </div>
+</footer>
+</body>
+</html>
