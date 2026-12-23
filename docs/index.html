@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voicemail Archiver: keep the voices that matter</title>
+<meta name="description" content="A free Mac app that keeps a permanent, encrypted copy of your voicemails, with recordings and transcripts. Everything stays on your Mac.">
+<meta property="og:title" content="Voicemail Archiver: keep the voices that matter">
+<meta property="og:description" content="A free Mac app that keeps a permanent, encrypted copy of your voicemails, with recordings and transcripts. Everything stays on your Mac.">
+<meta property="og:image" content="https://axialforge.github.io/voicemail-archiver/images/voicemails.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="images/favicon-64.png" type="image/png">
+<link rel="stylesheet" href="assets/site.css?v=1">
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <a class="brand" href="./"><img src="images/icon.png" alt="">Voicemail Archiver</a>
+    <nav aria-label="Site">
+      <a href="#try">Try it</a>
+      <a href="#features">Features</a>
+      <a href="#how" class="opt">How it works</a>
+      <a href="#install">Install</a>
+      <a href="guide.html">Guide</a>
+      <a href="privacy.html" class="opt">Privacy</a>
+      <a href="releases.html">Releases</a>
+      <a href="https://github.com/AxialForge/voicemail-archiver" class="opt">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="in">
+    <div>
+      <img class="appicon" src="images/icon.png" alt="Voicemail Archiver icon">
+      <h1>Some voicemails you only get once.</h1>
+      <p class="lede">Voicemail Archiver keeps a permanent, encrypted copy of the voicemails in your Mac's Phone app: the recording, the caller, the date and the words. Everything stays on your Mac.</p>
+      <div class="cta">
+        <a class="btn pri" href="https://github.com/AxialForge/voicemail-archiver/releases/latest/download/VoicemailArchiver.dmg">Download 0.4.2 beta</a>
+        <a class="btn ghost" href="#try">Try it on this page</a>
+      </div>
+      <p class="meta">Free and open source. macOS 14.4 or later. 4.3 MB. <a href="releases.html">All versions</a></p>
+    </div>
+    <img class="shot" src="images/voicemails.jpg" width="1080" height="720" alt="Voicemail Archiver with a list of voicemails, a player, a transcript and a check of what is safe to delete">
+  </div>
+</section>
+
+<div class="beta"><div class="in"><p><strong>This is a beta.</strong> It has been used on one Mac, with one person's real voicemails, so far. Keep a backup, and read <a href="guide.html#before-you-delete-anything">Before you delete anything</a> before you rely on it.</p></div></div>
+
+<section class="band alt" id="try">
+  <div class="in">
+    <h2>Read along, or jump to a sentence</h2>
+    <p class="lede">Press play and the words light up as they are spoken. Click a sentence to go there. This demo has no sound.</p>
+    <div class="demo"><div class="player">
+      <div class="who">Maya Chen</div><div class="mute small">Monday, 8 seconds</div>
+      <div class="pl"><button class="play" type="button" aria-label="Play"></button><div class="wave" aria-hidden="true"></div><span class="small mute" id="clock" style="white-space:nowrap"></span></div>
+      <div class="lines"></div>
+    </div></div>
+  </div>
+</section>
+
+<section class="band" id="features">
+  <div class="in">
+    <h2>What it does</h2>
+    <p class="lede">It works from the menu bar. You open it when you want to hear someone.</p>
+
+    <div class="feature">
+      <div class="text"><h3>Every voicemail, with its words</h3><p>Apple's transcript is shown if there is one. If not, your Mac writes one with Apple's speech model, and marks it as its own. Nothing is sent anywhere.</p><p>A transcript can contain mistakes, so listen before you rely on a name or a number.</p></div>
+      <img class="crop" src="images/transcript.jpg" alt="The player with a transcript of three sentences below it" loading="lazy">
+    </div>
+    <div class="feature flip">
+      <div class="text"><h3>One answer for the whole Deleted list</h3><p>The Phone app keeps deleted voicemails for a while. Home tells you if you can empty that list, or which of them are not safe yet.</p></div>
+      <img class="crop" src="images/home-status.jpg" alt="Home, with counts of voicemails, recordings and transcripts, and a warning not to empty the Deleted list yet" loading="lazy">
+    </div>
+    <div class="feature">
+      <div class="text"><h3>Sorted the way you know</h3><p>Voicemail, Deleted and Spam, as in the Phone app, plus your <strong>Favorites</strong>. List them by date or by person. All numbers on one contact card count as one person.</p></div>
+      <img class="crop" src="images/list.jpg" alt="The sidebar with Voicemail, Favorites, Deleted, Spam and Everything, next to a list of voicemails" loading="lazy">
+    </div>
+    <div class="grid g3">
+      <div class="card"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.500 16.500L21 21"/></svg><h3>Search the words</h3><p>Find a voicemail by name, number or something that was said.</p></div>
+      <div class="card"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l2.500 5.200 5.500.8-4 4 1 5.700-5-2.700-5 2.700 1-5.700-4-4 5.500-.8z"/></svg><h3>Favorites</h3><p>Star the ones you never want to look for.</p></div>
+      <div class="card"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/></svg><h3>Identical recordings</h3><p>Voicemails with exactly the same recording are marked, and lead to each other.</p></div>
+      <div class="card"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 14v5a1 1 0 001 1h12a1 1 0 001-1v-5"/></svg><h3>Copies that play anywhere</h3><p>Export everything as a web page with M4A recordings and Apple's original files, or save a copy of one.</p></div>
+      <div class="card"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 5 5 3-3 5 4M15.500 9.500h.01"/></svg><h3>FaceTime video messages</h3><p>macOS keeps them in the same place as voicemails, so they are archived too.</p></div>
+      <div class="card"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><h3>Locked with Touch ID</h3><p>Or your Mac password. Checks go on while the window is locked.</p></div>
+    </div>
+    <p class="cap">The people and contents in every picture and demo on this site are made up.</p>
+  </div>
+</section>
+
+<section class="band alt" id="safe">
+  <div class="in">
+    <h2>Know when one is safe to delete</h2>
+    <p class="lede">Every voicemail gets an answer. It is green only when all three of these are true. Tick them to see.</p>
+    <div class="demo safe">
+      <div class="list"><label><input type="checkbox" checked><span><b>Archived</b><span>The last check worked and is less than a day old.</span></span></label><label><input type="checkbox" checked><span><b>Recording is whole</b><span>It was read back from the archive, and every byte is right.</span></span></label><label><input type="checkbox"><span><b>In a checked backup</b><span>A backup on another disk has it, and was read back in the last 30 days.</span></span></label></div>
+      <div class="res" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.500-3.400 7.800-8 9-4.600-1.200-8-4.500-8-9V6z"/><path class="ti" d="M8.500 12l2.500 2.500 4.500-5"/><path class="ex" d="M12 8v5M12 16h.01"/></svg><b>Not safe to delete yet</b><p>One thing is still missing.</p></div>
+    </div>
+    <p class="cap">Erasing a voicemail usually erases it on your iPhone too, and it cannot be put back. Play a few yourself first.</p>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="in">
+    <h2>How it works</h2>
+    <p class="lede">Your voicemails take one path. No step on it goes through the author or a server of theirs.</p>
+    <div class="path"><div class="st"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="11" r="4"/><circle cx="17" cy="11" r="4"/><path d="M7 15h10"/></svg><b>The Phone app</b><p>Voicemails that have reached this Mac. Read-only, and Apple's files are never changed.</p></div><div class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div><div class="st"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><b>A check</b><p>Every 15 minutes, after sleep and at login. It adds what is new and removes nothing.</p></div><div class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div><div class="st main"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="26" width="44" height="30" rx="4" fill="#e3a657"/><rect x="6" y="18" width="52" height="13" rx="4" fill="#f7d398"/><rect x="25" y="37" width="14" height="5" rx="2.5" fill="#8f5d1f"/></svg><b>Your archive</b><p>An encrypted database and encrypted recordings, in a folder you pick. File names reveal nothing.</p></div><div class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div><div class="st"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M5 13l2.5-8h9L19 13M7 16.5h.01M11 16.5h6"/></svg><b>Your backups</b><p>An encrypted copy on a drive, a network share or iCloud Drive. Your recovery key opens it.</p></div></div>
+    <h3>What it promises</h3>
+    <p class="mute">Each of these is checked by an automatic test, on made-up data.</p>
+    <ul class="prom"><li>Apple's files are never changed, and nothing is created next to them.</li><li>A crash loses nothing. Voicemails are saved all together or not at all.</li><li>Nothing in the archive is deleted. The database itself refuses.</li><li>A changed transcript keeps the old one.</li><li>If a macOS update changes how voicemail is stored, the check stops before it touches the archive.</li><li>“Safe to delete” means no doubt is left.</li><li>Words your Mac wrote are kept apart from Apple's, and Apple's win.</li></ul>
+    <p><a href="https://github.com/AxialForge/voicemail-archiver/blob/main/docs/Architecture.md">How it works inside, for developers</a></p>
+  </div>
+</section>
+
+<section class="band alt" id="backups">
+  <div class="in">
+    <h2>Backups that go back a year</h2>
+    <p class="lede">Each backup is a restore point. Newer ones are kept close together, older ones further apart.</p>
+    <div class="pts"><div class="row"><b>7 daily</b><div class="cells" aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i></div></div><div class="row"><b>4 weekly</b><div class="cells" aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i></div></div><div class="row"><b>12 monthly</b><div class="cells" aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i><i style="--n:10"></i><i style="--n:11"></i></div></div></div>
+    <div class="grid g3">
+      <div class="card"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><h3>Encrypted before it leaves</h3><p>Everything in a backup is encrypted with your key. iCloud Drive or a shared drive only ever holds unreadable files.</p></div>
+      <div class="card"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 7.8-8 9-4.6-1.2-8-4.500-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg><h3>You can prove it works</h3><p>Every backup is read back right away to prove it can be restored. <strong>Verify</strong> does it again whenever you like.</p></div>
+      <div class="card"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3"/></svg><h3>One key brings it back</h3><p>On a new Mac you need only the backup and your recovery key. Restoring makes a new folder and never changes an existing archive.</p></div>
+    </div>
+    <div class="note" role="note"><strong>Known problems in version 0.4.2</strong><ul><li>If the backup drive is unplugged during a restore, the restore can finish as if it worked, with recordings left out. The last screen says how many. If it names any, restore again.</li><li>If a recording in the archive on your Mac is damaged and its size has changed, the next backup to a drive or share can replace the good copy in the backup.</li><li>If the newest restore point is damaged, the app says the recovery key is wrong, even when it is right.</li><li>If a restore was cut off, a folder ending in “(unfinished)” can block the next one. Delete that folder and try again.</li><li>Backups to iCloud Drive and network shares have had little or no real use.</li></ul><p>Keep backups in two places, and connect the drive before you start a restore.</p></div>
+  </div>
+</section>
+
+<section class="band" id="privacy">
+  <div class="in">
+    <h2>What stays private, and what does not</h2>
+    <p class="lede">No account, no analytics, no server. The author never hears your voicemails.</p>
+    <div class="scroll"><table class="tbl"><thead><tr><th>What</th><th>Encrypted?</th><th>Good to know</th></tr></thead><tbody><tr><td>The archive</td><td class="yes">Yes</td><td>AES-256, for the database and every recording</td></tr><tr><td>Backups</td><td class="yes">Yes</td><td>File sizes, dates and the number of voicemails can be seen</td></tr><tr><td>Exports and saved copies</td><td class="no">No</td><td>Anyone who can open them can read and hear them</td></tr><tr><td>The Phone app itself</td><td class="no">No</td><td>The app does not change how Apple stores your voicemails. FileVault protects them</td></tr></tbody></table></div>
+    <p><strong>Network:</strong> the app makes no connections of its own, unless you turn on the daily look for new versions. Then it asks GitHub for the latest version number, and never downloads or installs anything by itself.</p>
+    <p><a href="privacy.html">Everything it reads and stores</a></p>
+  </div>
+</section>
+
+<section class="band alt" id="install">
+  <div class="in">
+    <h2>Install it</h2>
+    <p class="lede">First open the Phone app on your Mac and see if your voicemails are there.</p>
+    <div class="note good" role="note"><strong>Signed and checked by Apple's notary service</strong><p>So it opens like any other app from the web. That is an automatic check for malware, not an App Store review.</p></div>
+    <div class="grid g2">
+      <div><h3>Download and open</h3><ol class="steps"><li><a href="https://github.com/AxialForge/voicemail-archiver/releases/latest/download/VoicemailArchiver.dmg">Download VoicemailArchiver.dmg</a>.</li><li>Open it and drag <strong>Voicemail Archiver</strong> to <strong>Applications</strong>.</li><li>Open it from Applications. macOS asks once if you want to open an app from the internet.</li></ol>
+        <p class="small mute">To check your download, compare its SHA-256 with the one on the <a href="releases.html">releases page</a>: <code>shasum -a 256 ~/Downloads/VoicemailArchiver.dmg</code></p></div>
+      <div><h3>Set it up</h3><ol class="steps"><li>Check that your voicemails show up and play in the Mac's Phone app. If they do not, turn on Phone &amp; FaceTime in your iPhone's iCloud settings and give it time.</li><li>Allow <strong>Full Disk Access</strong> when the setup asks. macOS has no smaller permission that covers voicemail.</li><li>Choose a folder on this Mac or an attached drive.</li><li><strong>Save the recovery key somewhere other than this Mac.</strong> Nobody can recover it for you.</li><li>Add a backup place. Each backup is checked by itself.</li></ol></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="in">
+    <h2>Questions and limits</h2>
+    <p class="lede">What it cannot do matters as much as what it can.</p>
+    <div class="cols"><div><h3>What it cannot do</h3><ul><li>Save a voicemail that was erased for good before this Mac got it and checked it</li><li>Read voicemails that do not show up in your Mac's Phone app</li><li>Put voicemails back into the Phone app</li></ul></div><div><h3>What it needs</h3><ul><li>A Mac whose Phone app shows your voicemails</li><li>macOS 27 with Apple silicon is all it has been used on. It opens on macOS 14.4 or later, but older versions may keep voicemail somewhere it does not know, and Intel Macs have not been tried</li><li>Full Disk Access</li><li>macOS 26 or later for transcripts your Mac writes itself, with Apple's speech model for your language already on it</li></ul></div></div>
+    <div style="margin-top:26px"><details><summary>Why isn't it on the Mac App Store?</summary><p>No. App Store apps must run in Apple's sandbox, which keeps them away from voicemail. Reading it is the whole point of this app, so it is released here instead, free, with its source code public.</p></details><details><summary>Can a macOS update break it?</summary><p>Yes. Apple does not document how it stores voicemail. If that changes, the app stops, says so, and leaves your archive alone. A new version is then needed, so the optional daily look for new versions is worth turning on.</p></details><details><summary>A recording is “not on this Mac”. What now?</summary><p>It exists only in iCloud. Play it once in the Phone app. Every check tries again.</p></details><details><summary>Which languages can it transcribe?</summary><p>Only the language your Mac is set to.</p></details><details><summary>Is it really free?</summary><p>Yes. It is free and open source under the MIT licence. There is no paid version, account or advert.</p></details><details><summary>What if I lose the recovery key?</summary><p>As long as this Mac works, the app can show it again under Settings. If the Mac and the key are both gone, nobody can open the archive or its backups, and that includes the author.</p></details><details><summary>What comes next?</summary><p>See the <a href="https://github.com/AxialForge/voicemail-archiver/blob/main/docs/Roadmap.md">roadmap</a>. It starts with proving what is already built.</p></details><details><summary>How do I remove it?</summary><p>Turn off <strong>Start at login</strong> in Settings, quit from the menu bar, and move the app to the Trash. Your archive and backups stay until you delete them. Without the key in your Keychain or your recovery key, nothing can open them again.</p></details></div>
+  </div>
+</section>
+
+<section class="band alt" id="more">
+  <div class="in">
+    <h2>The other archivers</h2>
+    <p class="lede">Three more apps that work the same way. Each keeps its own archive and its own key.</p>
+    <div class="sis"><a href="https://axialforge.github.io/message-archiver/"><img src="images/message.png" alt="" loading="lazy"><div><b>Message Archiver</b><span>Chats, photos and calls from Messages</span></div></a><a href="https://axialforge.github.io/contacts-archiver/"><img src="images/contacts.png" alt="" loading="lazy"><div><b>Contacts Archiver</b><span>Every earlier version of every card</span></div></a><a href="https://axialforge.github.io/notes-archiver/"><img src="images/notes.png" alt="" loading="lazy"><div><b>Notes Archiver</b><span>Note history and Voice Memos</span></div></a></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="in">
+    <span>Voicemail Archiver, MIT licence, © 2026 AxialForge</span>
+    <a href="https://axialforge.github.io/">All AxialForge apps</a>
+    <a href="releases.html">Releases</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="https://github.com/AxialForge/voicemail-archiver">Source code</a>
+    <a href="https://github.com/AxialForge/voicemail-archiver/issues">Report a problem</a>
+    <span>Not made by, or connected to, Apple. FaceTime, iCloud, iPhone and Touch ID are trademarks of Apple Inc.</span>
+    <span>This site uses no cookies, trackers or outside fonts.</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var L=[["Hi, it's Maya.",0,1.4],["I found your blue umbrella, it was in my car the whole time.",1.4,5.4],["Call me when you have a minute.",5.4,8]],T=8,t=0,on=false,last=0;
+  var w=document.querySelector(".wave"),ls=document.querySelector(".lines"),b=document.querySelector(".play"),c=document.getElementById("clock"),N=48;
+  for(var i=0;i<N;i++){var e=document.createElement("i"),x=i/N*T,gap=Math.abs(x-1.4)<.12||Math.abs(x-5.4)<.12;e.style.height=(gap?8:24+Math.abs(Math.sin(i*1.7)*Math.cos(i*.6))*74)+"%";w.append(e)}
+  L.forEach(function(l){var q=document.createElement("button");q.type="button";q.textContent=l[0];q.onclick=function(){t=l[1]+.01;draw();if(!on)go()};ls.append(q)});
+  function draw(){
+    [].forEach.call(w.children,function(e,i){e.className=i/N*T<t?"d":""});
+    [].forEach.call(ls.children,function(q,i){q.className=t>0&&t>=L[i][1]&&t<L[i][2]?"now":""});
+    c.textContent="0:0"+Math.floor(t)+" of 0:08";
+    b.setAttribute("aria-label",on?"Pause":"Play");
+    b.innerHTML=on?'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>':'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>';
+  }
+  function tick(n){if(!on)return;t+=(n-last)/1000;last=n;if(t>=T){t=0;on=false}draw();if(on)requestAnimationFrame(tick)}
+  function go(){on=true;last=performance.now();draw();requestAnimationFrame(tick)}
+  b.onclick=function(){if(on){on=false;draw()}else go()};draw();
+})();
+</script>
+<script>
+(function(){
+  var s=document.querySelector(".safe");if(!s)return;
+  var c=[].slice.call(s.querySelectorAll("input")),h=s.querySelector(".res b"),p=s.querySelector(".res p");
+  function draw(){
+    var n=c.filter(function(x){return !x.checked}).length;
+    s.classList.toggle("ok",!n);
+    h.textContent=n?"Not safe to delete yet":"Safe to delete";
+    p.textContent=n?(n===1?"One thing is":n+" things are")+" still missing.":"All three are true.";
+  }
+  c.forEach(function(x){x.onchange=draw});draw();
+})();
+</script>
+</body>
+</html>
